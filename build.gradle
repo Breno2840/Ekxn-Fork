@@ -144,7 +144,6 @@ android {
 
     sourceSets {
         main {
-            java.srcDirs += ['src/conversations/java', 'src/free/java']
             res.srcDirs = ['src/conversations/res', 'src/main/res']
         }
     }
