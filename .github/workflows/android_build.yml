@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main", "limpeza-flavors" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "limpeza-flavors" ]
   workflow_dispatch:
 
 jobs:
