@@ -2,7 +2,7 @@ name: Build and Sign Android APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "limpeza-flavors" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
 
       # 1. Compila os APKs de Release nativamente
       - name: Build Release APKs
-        run: ./gradlew assembleConversationsFreeRelease
+        run: ./gradlew assembleRelease
 
       # 2. Seu debug mantido aqui para você inspecionar os arquivos originais gerados
       - name: "Debug: Locate APKs"
@@ -73,7 +73,7 @@ jobs:
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: conversations-final-build
+          name: ekxn-final-build
           path: |
             final_apks/*arm64-v8a*.apk
             final_apks/*armeabi-v7a*.apk
