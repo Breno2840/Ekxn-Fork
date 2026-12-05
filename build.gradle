@@ -109,9 +109,10 @@ android {
         versionName "2.20.0"
         applicationId "eu.siacs.conversations"
         resValue "string", "applicationId", applicationId
-        def appName = "Conversations"
+        def appName = "Ekxn"
         resValue "string", "app_name", appName
         buildConfigField "String", "APP_NAME", "\"$appName\""
+        buildConfigField "String", "PRIVACY_POLICY", "null"
         base {
             archivesName = "${android.defaultConfig.applicationId}-${android.defaultConfig.versionName}"
         }
