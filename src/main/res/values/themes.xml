@@ -51,6 +51,9 @@
         <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface</item>
         <item name="colorPrimaryInverse">@color/md_theme_light_inversePrimary</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Ekxn.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Ekxn.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Ekxn.Large</item>
         <item name="preferenceTheme">@style/MaterialPreferenceThemeOverlay</item>
     </style>
 
@@ -82,6 +85,9 @@
         <item name="colorOnSurfaceInverse">@color/md_theme_dark_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/md_theme_dark_inverseSurface</item>
         <item name="colorPrimaryInverse">@color/md_theme_dark_inversePrimary</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Ekxn.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Ekxn.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Ekxn.Large</item>
         <item name="preferenceTheme">@style/MaterialPreferenceThemeOverlay</item>
     </style>
 
@@ -100,12 +106,27 @@
 
     <style name="ShapeAppearance.RoundedCornersLight" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">6dp</item>
     </style>
 
     <style name="ShapeAppearance.RoundedCornersVeryLight" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">4dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Ekxn.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Ekxn.Medium" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Ekxn.Large" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
     </style>
 
     <style name="ShapeAppearance.Circular" parent="ShapeAppearance.MaterialComponents.SmallComponent">
