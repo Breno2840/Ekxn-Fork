@@ -564,4 +564,11 @@
     <string name="conference_options">Tawila n ugraw udiwenni uslig</string>
     <string name="modified_conference_options">Tinefrunin n ugraw udiwenni yettwabeddelen!</string>
     <string name="could_not_modify_conference_options">Ulamek abeddel n tnefrunin n ugraw n udiwenni</string>
+
+    <!-- Conversations onboarding translations -->
+    <string name="use_conversations.im">Seqdec conversations.im</string>
+    <string name="create_new_account">Snulfu-d amiḍan amaynut</string>
+    <string name="pick_a_server">Fren asaǧǧaw-ik·im XMPP</string>
+    <string name="your_server_invitation">Tinubga-inek n uqeddac</string>
+    <string name="share_invite_with">Bḍu tinubga d…</string>
 </resources>

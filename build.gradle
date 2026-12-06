@@ -142,12 +142,6 @@ android {
         targetCompatibility JavaVersion.VERSION_21
     }
 
-    sourceSets {
-        main {
-            res.srcDirs = ['src/conversations/res', 'src/main/res']
-        }
-    }
-
     buildTypes {
         release {
             shrinkResources true
