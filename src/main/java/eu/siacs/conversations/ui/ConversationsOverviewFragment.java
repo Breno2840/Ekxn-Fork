@@ -69,6 +69,7 @@ import eu.siacs.conversations.BuildConfig;
 import eu.siacs.conversations.Config;
 import eu.siacs.conversations.R;
 import eu.siacs.conversations.databinding.FragmentConversationsOverviewBinding;
+import eu.siacs.conversations.entities.Account;
 import eu.siacs.conversations.entities.Conversation;
 import eu.siacs.conversations.entities.Conversational;
 import eu.siacs.conversations.services.QuickConversationsService;
@@ -77,6 +78,7 @@ import eu.siacs.conversations.ui.adapter.ConversationAdapter;
 import eu.siacs.conversations.ui.adapter.SearchSuggestionAdapter;
 import eu.siacs.conversations.ui.interfaces.OnConversationArchived;
 import eu.siacs.conversations.ui.interfaces.OnConversationSelected;
+import eu.siacs.conversations.ui.util.AvatarWorkerTask;
 import eu.siacs.conversations.ui.util.PendingActionHelper;
 import eu.siacs.conversations.ui.util.PendingItem;
 import eu.siacs.conversations.ui.util.ScrollState;
@@ -440,6 +442,15 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 });
         this.binding.fab.setOnClickListener(
                 (view) -> StartConversationActivity.launch(getActivity()));
+        this.binding.profileAvatar.setOnClickListener(
+                view -> {
+                    final var service = requireXmppActivity().xmppConnectionService;
+                    final Account account =
+                            service == null ? null : AccountUtils.getFirst(service);
+                    if (account != null) {
+                        requireXmppActivity().switchToAccount(account);
+                    }
+                });
 
         this.conversationsAdapter =
                 new ConversationAdapter(requireXmppActivity(), this.conversations);
@@ -649,10 +660,15 @@ public class ConversationsOverviewFragment extends XmppFragment {
                             + " or activity was null");
             return;
         }
+        final var service = this.requireXmppActivity().xmppConnectionService;
+        final Account account = service == null ? null : AccountUtils.getFirst(service);
+        this.binding.profileAvatar.setVisibility(account == null ? View.GONE : View.VISIBLE);
+        if (account != null) {
+            AvatarWorkerTask.loadAvatar(
+                    account, this.binding.profileAvatar, R.dimen.avatar_on_details_screen_size);
+        }
         this.binding.searchBar.invalidateMenu();
-        this.requireXmppActivity()
-                .xmppConnectionService
-                .populateWithOrderedConversations(this.conversations);
+        service.populateWithOrderedConversations(this.conversations);
         Conversation removed = this.swipedConversation.peek();
         if (removed != null) {
             if (removed.isRead()) {
