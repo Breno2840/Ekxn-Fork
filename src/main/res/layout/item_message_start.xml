@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/bubble_avatar_distance"
-            android:background="@drawable/background_message_bubble"
+            android:background="@drawable/background_message_bubble_incoming"
             android:backgroundTint="?colorTertiaryContainer"
             android:longClickable="true"
             android:minHeight="@dimen/bubble_avatar_size"

@@ -72,8 +72,8 @@
                 android:layout_height="wrap_content"
                 android:layout_alignWithParentIfMissing="true"
                 android:layout_above="@+id/attachment_choices"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="6dp">
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="10dp">
 
                 <RelativeLayout
                     android:id="@+id/input_layout"
@@ -82,8 +82,8 @@
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:layout_toStartOf="@+id/textSendButton"
-                    android:background="@drawable/background_message_bubble"
-                    android:backgroundTint="?colorTertiaryContainer"
+                    android:background="@drawable/background_message_composer"
+                    android:backgroundTint="?colorSurfaceContainerLow"
                     android:orientation="vertical"
                     android:paddingHorizontal="4dp">
 
@@ -97,7 +97,7 @@
                         android:contentDescription="Abrir Emojis"
                         app:icon="@drawable/ic_emoji_24dp"
                         app:iconSize="24dp"
-                        app:iconTint="?colorOnTertiaryContainer" />
+                        app:iconTint="?colorOnSurfaceVariant" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -117,7 +117,7 @@
                             android:layout_marginBottom="8sp"
                             android:maxLines="1"
                             android:textAppearance="?textAppearanceBodySmall"
-                            android:textColor="?colorOnTertiaryContainer"
+                            android:textColor="?colorOnSurfaceVariant"
                             android:visibility="visible"
                             tools:text="@string/private_message_to" />
 
@@ -143,8 +143,8 @@
                             android:maxLines="8"
                             android:minHeight="32dp"
                             android:minLines="1"
-                            android:textColor="?colorOnTertiaryContainer"
-                            android:textColorHint="@color/hint_on_tertiary_container"
+                            android:textColor="?colorOnSurface"
+                            android:textColorHint="?colorOnSurfaceVariant"
                             android:textCursorDrawable="@drawable/cursor_on_tertiary_container">
                             <requestFocus />
                         </eu.siacs.conversations.ui.widget.EditMessage>
@@ -174,7 +174,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="8dp"
-                    android:backgroundTint="?colorSurfaceContainerHigh"
+                    android:backgroundTint="?colorPrimaryContainer"
                     android:contentDescription="@string/send_message"
                     app:icon="@drawable/ic_send_24dp"
                     app:iconSize="32dp" />
