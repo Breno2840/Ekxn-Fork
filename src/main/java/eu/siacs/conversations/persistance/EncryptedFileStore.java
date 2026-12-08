@@ -83,7 +83,7 @@ public final class EncryptedFileStore {
             throw new IOException("Encrypted attachment directory is unavailable");
         }
 
-        final File temporary = File.createTempFile(destination.getName() + ".", ".enc.tmp", parent);
+        final File temporary = File.createTempFile(tempPrefix(destination), ".enc.tmp", parent);
         boolean committed = false;
         try {
             final byte[] noncePrefix = new byte[NONCE_PREFIX_BYTES];
@@ -164,7 +164,7 @@ public final class EncryptedFileStore {
             throw new IOException("Private working directory is unavailable");
         }
 
-        final File temporary = File.createTempFile(destination.getName() + ".", ".plain.tmp", parent);
+        final File temporary = File.createTempFile(tempPrefix(destination), ".plain.tmp", parent);
         boolean committed = false;
         try (DataInputStream input =
                         new DataInputStream(new BufferedInputStream(new FileInputStream(encryptedSource)));
@@ -270,6 +270,12 @@ public final class EncryptedFileStore {
                 temporary.deleteOnExit();
             }
         }
+    }
+
+    private static String tempPrefix(final File destination) {
+        final String name = destination.getName();
+        final String prefix = name.length() >= 3 ? name : (name + "___");
+        return prefix.length() > 48 ? prefix.substring(0, 48) : prefix;
     }
 
     private static byte[] buildHeaderCore(final byte[] noncePrefix) {
