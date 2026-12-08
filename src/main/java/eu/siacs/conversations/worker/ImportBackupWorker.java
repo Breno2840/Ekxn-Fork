@@ -10,7 +10,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+import net.zetetic.database.sqlcipher.SQLiteDatabase;
 import android.net.Uri;
 import android.provider.OpenableColumns;
 import android.util.Log;
@@ -186,7 +186,7 @@ public class ImportBackupWorker extends Worker {
             return failure(Reason.ACCOUNT_ALREADY_EXISTS);
         }
 
-        final byte[] key = ExportBackupWorker.getKey(password, backupFileHeader.getSalt());
+        final byte[] key = ExportBackupWorker.getKey(password, backupFileHeader.getSalt(), backupFileHeader.getVersion());
 
         final AEADBlockCipher cipher = GCMBlockCipher.newInstance(AESEngine.newInstance());
         cipher.init(
