@@ -1,5 +1,8 @@
 package eu.siacs.conversations.persistance;
 
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import java.io.BufferedInputStream;
@@ -14,7 +17,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.MessageDigest;
@@ -418,20 +420,20 @@ public final class EncryptedFileStore {
 
     private static void replaceAtomically(final File temporary, final File destination)
             throws IOException {
-        final File backup = new File(
-                destination.getAbsolutePath() + ".replace-" + Long.toHexString(RANDOM.nextLong()));
-        final boolean hadDestination = destination.exists();
-        if (hadDestination && !destination.renameTo(backup)) {
-            throw new IOException("Could not preserve previous attachment during replacement");
-        }
-        if (!temporary.renameTo(destination)) {
-            if (hadDestination && !backup.renameTo(destination)) {
-                throw new IOException("Replacement failed and previous attachment needs recovery");
+        try {
+            // Both files are created in the destination directory, so this is a same-filesystem
+            // POSIX rename. Unlike delete-then-rename, replacement is atomic for readers.
+            Os.rename(temporary.getAbsolutePath(), destination.getAbsolutePath());
+            final java.io.FileDescriptor directory =
+                    Os.open(destination.getAbsoluteFile().getParent(),
+                            OsConstants.O_RDONLY | OsConstants.O_DIRECTORY, 0);
+            try {
+                Os.fsync(directory);
+            } finally {
+                Os.close(directory);
             }
-            throw new IOException("Could not activate completed attachment");
-        }
-        if (hadDestination && backup.exists() && !backup.delete()) {
-            backup.deleteOnExit();
+        } catch (final ErrnoException e) {
+            throw new IOException("Could not atomically activate completed attachment", e);
         }
     }
 }
