@@ -27,6 +27,8 @@ The audit was performed against `security/encrypted-local-database` at commit `e
 
 - `AudioPlayer` passes the attachment path directly to Android MediaPlayer.
 - `FileBackend` uses file paths for image decoding, video metadata, PDF rendering, and media metadata.
+- `file_paths.xml` grants the app's `FileProvider` an `external-path` rooted at `/`; this broad exposure must be removed or narrowed when attachment sharing is redesigned.
+- Camera captures and voice recordings initially use plaintext cache paths before being copied into the message attachment store. These staging paths need explicit lifecycle and cleanup treatment; they are not encrypted by the current attachment copy routines.
 - `MediaAdapter` stores generated preview bitmaps in an in-memory LRU cache.
 - Avatar downloads use cache files under `cacheDir/avatars`; these are not currently encrypted at rest.
 - Sharing uses `FileProvider` and currently exposes the attachment file path to other apps.
@@ -53,7 +55,7 @@ A repository-wide caller audit also identified message-file access in notificati
 - **FileBackend:** make the encrypted store the only persistent destination for attachments; adapt copy, image conversion, metadata, preview, deletion, and migration behavior.
 - **Transfers:** adapt HTTP download/resume, OMEMO decrypt, HTTP upload, PGP, and Jingle to stream through the encrypted store. A plaintext staging file must never be the persistent download target.
 - **Readers and sharing:** adapt audio/video/PDF/image viewing and sharing. Any unavoidable plaintext working copy must be private, short-lived, and cleaned up on success, cancellation, exception, process restart, and message deletion.
-- **Avatars and caches:** encrypt persisted avatar/cache content or avoid persistent plaintext caches.
+- **Avatars and caches:** encrypt persisted avatar/cache content or avoid persistent plaintext caches. Also remove/narrow the broad FileProvider external root and audit plaintext camera/recording staging.
 - **Export and settings:** make external export explicit and user-initiated; remove automatic shared-storage writes.
 - **Validation:** run unit/instrumentation tests and CI, then verify on a device.
 
