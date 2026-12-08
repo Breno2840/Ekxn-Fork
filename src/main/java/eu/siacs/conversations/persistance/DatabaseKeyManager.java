@@ -137,14 +137,14 @@ final class DatabaseKeyManager {
             legacy = SQLiteDatabase.openDatabase(
                     source.getAbsolutePath(), new byte[0], null,
                     SQLiteDatabase.OPEN_READWRITE, null, null);
-            closeCursor(legacy.rawQuery("PRAGMA wal_checkpoint(TRUNCATE)", null));
-            closeCursor(legacy.rawQuery("PRAGMA journal_mode=DELETE", null));
+            executeQuery(legacy, "PRAGMA wal_checkpoint(TRUNCATE)");
+            executeQuery(legacy, "PRAGMA journal_mode=DELETE");
             final int oldVersion = legacy.getVersion();
             final String target = temporary.getAbsolutePath().replace("'", "''");
             legacy.rawExecSQL(
                     "ATTACH DATABASE '" + target + "' AS encrypted KEY \"x'"
                             + toHex(passphrase) + "'\"");
-            closeCursor(legacy.rawQuery("SELECT sqlcipher_export('encrypted')", null));
+            executeQuery(legacy, "SELECT sqlcipher_export('encrypted')");
             legacy.rawExecSQL("DETACH DATABASE encrypted");
             legacy.close();
             legacy = null;
@@ -218,8 +218,13 @@ final class DatabaseKeyManager {
         }
     }
 
-    private static void closeCursor(final android.database.Cursor cursor) {
-        if (cursor != null) cursor.close();
+    private static void executeQuery(final SQLiteDatabase database, final String sql) {
+        try (final android.database.Cursor cursor = database.rawQuery(sql, null)) {
+            // SQLite cursors are lazy; advance to force PRAGMA/export execution.
+            if (cursor.moveToFirst()) {
+                cursor.getString(0);
+            }
+        }
     }
 
     private static String toHex(final byte[] bytes) {
