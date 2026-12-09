@@ -193,10 +193,14 @@ public class HttpDownloadConnection implements Transferable {
             ByteStreams.copy(is, outputStream);
         }
 
+        try {
+            mXmppConnectionService.getFileBackend().protectStoredFile(message, outputFile);
+        } catch (final java.security.GeneralSecurityException e) {
+            throw new IOException("Unable to protect downloaded OMEMO attachment", e);
+        }
+
         if (file.delete()) {
-            Log.w(
-                    Config.LOGTAG,
-                    "deleted temporary OMEMO encrypted file " + file.getAbsolutePath());
+            Log.d(Config.LOGTAG, "deleted temporary OMEMO transport ciphertext");
         }
     }
 
@@ -419,6 +423,10 @@ public class HttpDownloadConnection implements Transferable {
                 changeStatus(STATUS_DOWNLOADING);
                 download();
                 decryptIfNeeded();
+                if (transportSecurity == null) {
+                    final File workingFile = file;
+                    mXmppConnectionService.getFileBackend().protectStoredFile(message, workingFile);
+                }
                 if (message.getEncryption() == Message.ENCRYPTION_DECRYPTED) {
                     message.setEncryption(Message.ENCRYPTION_PGP);
                 }
