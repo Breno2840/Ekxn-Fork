@@ -78,6 +78,21 @@ public class FileBackend {
 
     public FileBackend(XmppConnectionService service) {
         this.mXmppConnectionService = service;
+        cleanupStaleCleartextCache();
+    }
+
+    private void cleanupStaleCleartextCache() {
+        final File directory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+        final File[] files = directory.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (final File file : files) {
+            if (file.isFile() && !file.delete()) {
+                Log.w(Config.LOGTAG, "unable to remove stale attachment working copy");
+            }
+        }
     }
 
     public static long getFileSize(Context context, Uri uri) {
@@ -496,17 +511,14 @@ public class FileBackend {
 
     public boolean deleteFile(Message message) {
         final File storedFile = getStoredFile(message);
-        final File cleartextFile = getFile(message);
         final boolean deleted = !storedFile.exists() || storedFile.delete();
-        if (cleartextFile.exists()) {
-            cleartextFile.delete();
-        }
-        final File pgpFile = new File(
-                mXmppConnectionService.getCacheDir(),
-                String.format("%s.%s", storedFile.getName(), "pgp"));
-        if (pgpFile.exists()) {
-            pgpFile.delete();
-        }
+        final File cleartextDirectory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+        final String fileName = storedFile.getName();
+        new File(cleartextDirectory, fileName + ".clear").delete();
+        new File(cleartextDirectory, fileName + ".pgp").delete();
+        // Remove the pre-container PGP working-copy location as well.
+        new File(mXmppConnectionService.getCacheDir(), fileName + ".pgp").delete();
         return deleted;
     }
 
