@@ -15,4 +15,7 @@
     <cache-path
         name="recordings"
         path="Recordings" />
+    <cache-path
+        name="attachment-cleartext"
+        path="attachment-cleartext/" />
 </paths>
