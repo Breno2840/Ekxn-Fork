@@ -526,9 +526,17 @@ public class FileBackend {
                 new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
         final String fileName = storedFile.getName();
         new File(cleartextDirectory, fileName + ".clear").delete();
+        new File(cleartextDirectory, message.getUuid() + ".clear").delete();
+        new File(cleartextDirectory, message.getUuid() + ".pgp").delete();
+        // Remove legacy cache names and the separately protected outgoing PGP payload.
+        new File(cleartextDirectory, fileName + ".clear").delete();
         new File(cleartextDirectory, fileName + ".pgp").delete();
-        // Remove the pre-container PGP working-copy location as well.
         new File(mXmppConnectionService.getCacheDir(), fileName + ".pgp").delete();
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), fileName + ".pgp.ekxn");
+        if (pgpContainer.exists() && !pgpContainer.delete()) {
+            Log.w(Config.LOGTAG, "unable to remove protected PGP attachment payload");
+        }
         return deleted;
     }
 
@@ -571,7 +579,14 @@ public class FileBackend {
             return source;
         }
 
-        final File privateFile = getInternalStorageLocation(source.getName());
+        // Use the message UUID rather than the supplied filename. Different senders can attach
+        // files with identical names, and those attachments must never overwrite one another.
+        final String extension = MimeUtils.extractRelevantExtension(source.getName());
+        final String privateName =
+                Strings.isNullOrEmpty(extension)
+                        ? message.getUuid()
+                        : message.getUuid() + "." + extension;
+        final File privateFile = getInternalStorageLocation(privateName);
         if (!source.equals(privateFile) && source.isFile()) {
             File migrationPlaintext = null;
             try {
@@ -633,7 +648,9 @@ public class FileBackend {
             throw new IllegalStateException("Private attachment cache is unavailable");
         }
         final String suffix = pgpPayload ? ".pgp" : ".clear";
-        final File workingFile = new File(cacheDirectory, storedFile.getName() + suffix);
+        // Cache names are message-scoped, not filename-scoped, to avoid collisions between
+        // different conversations that contain attachments with the same original filename.
+        final File workingFile = new File(cacheDirectory, message.getUuid() + suffix);
         final File pgpContainer =
                 new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
         final File protectedSource =
@@ -684,13 +701,13 @@ public class FileBackend {
         }
         final File cleartextCache =
                 new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
-                        storedFile.getName() + ".clear");
+                        message.getUuid() + ".clear");
         if (cleartextCache.exists()) {
             cleartextCache.delete();
         }
         final File pgpCache =
                 new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
-                        storedFile.getName() + ".pgp");
+                        message.getUuid() + ".pgp");
         if (pgpCache.exists()) {
             pgpCache.delete();
         }
