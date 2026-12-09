@@ -127,7 +127,7 @@ android {
         versionName "2.20.0"
         applicationId "eu.siacs.conversations"
         resValue "string", "applicationId", applicationId
-        def appName = "Conversations"
+        def appName = "Ekxn"
         resValue "string", "app_name", appName
         buildConfigField "String", "APP_NAME", "\"$appName\""
         base {
