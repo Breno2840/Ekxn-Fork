@@ -541,15 +541,64 @@ public class FileBackend {
         }
     }
 
-    /** Returns the persistent on-disk attachment container. Writers must finalize it before publishing. */
+    /** Returns the persistent, app-private on-disk attachment container. */
     public File getStoredFile(final Message message) {
         final var storageLocation = message.getRelativeFilePath();
+        final File source;
+        final boolean migrateToPrivate;
         if (storageLocation != null) {
-            return storageLocation.file();
+            source = storageLocation.file();
+            migrateToPrivate = storageLocation.sharedStorage();
+        } else {
+            Log.w(Config.LOGTAG, "migrating legacy attachment without storage location");
+            source =
+                    getLegacyFileForFilename(
+                            mXmppConnectionService, message.getUuid(), message.getMimeType());
+            migrateToPrivate = true;
         }
-        Log.w(Config.LOGTAG, "accessing old file w/o storage location. inferring from UUID");
-        return getLegacyFileForFilename(
-                mXmppConnectionService, message.getUuid(), message.getMimeType());
+
+        if (!migrateToPrivate) {
+            return source;
+        }
+
+        final File privateFile = getInternalStorageLocation(source.getName());
+        if (!source.equals(privateFile) && source.isFile()) {
+            File migrationPlaintext = null;
+            try {
+                File plaintextSource = source;
+                if (EncryptedFileStore.isEncryptedContainer(source)) {
+                    final File migrationDirectory =
+                            new File(mXmppConnectionService.getCacheDir(), "attachment-migration");
+                    if (!migrationDirectory.isDirectory() && !migrationDirectory.mkdirs()) {
+                        throw new IOException("Private attachment migration directory unavailable");
+                    }
+                    migrationPlaintext =
+                            File.createTempFile("ekxn-migrate-", ".tmp", migrationDirectory);
+                    EncryptedFileStore.decryptToPrivateFile(source, migrationPlaintext);
+                    plaintextSource = migrationPlaintext;
+                }
+                EncryptedFileStore.encryptFile(plaintextSource, privateFile);
+                if (!source.delete()) {
+                    Log.w(Config.LOGTAG, "unable to remove legacy attachment after migration");
+                }
+            } catch (final IOException | java.security.GeneralSecurityException e) {
+                throw new IllegalStateException("Unable to migrate legacy attachment", e);
+            } finally {
+                if (migrationPlaintext != null && migrationPlaintext.exists()) {
+                    migrationPlaintext.delete();
+                }
+            }
+        } else if (source.equals(privateFile) && source.isFile()) {
+            try {
+                if (!EncryptedFileStore.isEncryptedContainer(source)) {
+                    EncryptedFileStore.encryptFile(source, source);
+                }
+            } catch (final IOException | java.security.GeneralSecurityException e) {
+                throw new IllegalStateException("Unable to protect legacy attachment", e);
+            }
+        }
+        message.setRelativeFilePath(new Message.StorageLocation(privateFile, false));
+        return privateFile;
     }
 
     public File getFile(final Message message) {
