@@ -98,7 +98,7 @@ public class EncryptedFileStoreTest {
         final byte[] complete = read(encrypted);
         write(encrypted, Arrays.copyOf(complete, complete.length - 7));
         try {
-            EncryptedFileStore.verify(encrypted);
+            EncryptedFileStore.verify(encrypted, directory);
             fail("Truncated container must be rejected");
         } catch (final GeneralSecurityException | IOException expected) {
             assertTrue(encrypted.length() > 0);
