@@ -495,13 +495,19 @@ public class FileBackend {
     }
 
     public boolean deleteFile(Message message) {
-        File file = getFile(message);
-        if (file.delete()) {
-            updateMediaScanner(file);
-            return true;
-        } else {
-            return false;
+        final File storedFile = getStoredFile(message);
+        final File cleartextFile = getFile(message);
+        final boolean deleted = !storedFile.exists() || storedFile.delete();
+        if (cleartextFile.exists()) {
+            cleartextFile.delete();
         }
+        final File pgpFile = new File(
+                mXmppConnectionService.getCacheDir(),
+                String.format("%s.%s", storedFile.getName(), "pgp"));
+        if (pgpFile.exists()) {
+            pgpFile.delete();
+        }
+        return deleted;
     }
 
     public static File getLegacyFileForFilename(final Context context, final String filename) {
@@ -523,31 +529,77 @@ public class FileBackend {
         }
     }
 
+    /** Returns the persistent on-disk attachment container. Writers must finalize it before publishing. */
+    public File getStoredFile(final Message message) {
+        final var storageLocation = message.getRelativeFilePath();
+        if (storageLocation != null) {
+            return storageLocation.file();
+        }
+        Log.w(Config.LOGTAG, "accessing old file w/o storage location. inferring from UUID");
+        return getLegacyFileForFilename(
+                mXmppConnectionService, message.getUuid(), message.getMimeType());
+    }
+
     public File getFile(final Message message) {
         return getFile(message, true);
     }
 
+    /**
+     * Returns a private cleartext working copy for existing media APIs. Persistent attachment files
+     * are always migrated to the authenticated container before the copy is exposed.
+     */
     public File getFile(final Message message, final boolean cleartext) {
-        final boolean encrypted =
+        final File storedFile = getStoredFile(message);
+        final boolean pgpPayload =
                 !cleartext
                         && (message.getEncryption() == Message.ENCRYPTION_PGP
                                 || message.getEncryption() == Message.ENCRYPTION_DECRYPTED);
-        final var storageLocation = message.getRelativeFilePath();
-        final File file;
-        if (storageLocation != null) {
-            file = storageLocation.file();
-        } else {
-            Log.w(Config.LOGTAG, "accessing old file w/o storage location. inferring from UUID");
-            file =
-                    getLegacyFileForFilename(
-                            mXmppConnectionService, message.getUuid(), message.getMimeType());
+        final File cacheDirectory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+        if (!cacheDirectory.isDirectory() && !cacheDirectory.mkdirs()) {
+            throw new IllegalStateException("Private attachment cache is unavailable");
         }
-        if (encrypted) {
-            return new File(
-                    mXmppConnectionService.getCacheDir(),
-                    String.format("%s.%s", file.getName(), "pgp"));
-        } else {
-            return file;
+        final String suffix = pgpPayload ? ".pgp" : ".clear";
+        final File workingFile = new File(cacheDirectory, storedFile.getName() + suffix);
+        try {
+            if (!storedFile.isFile()) {
+                return workingFile;
+            }
+            if (!EncryptedFileStore.isEncryptedContainer(storedFile)) {
+                // Legacy attachment: encrypt in place atomically before any cleartext reader uses it.
+                EncryptedFileStore.encryptFile(storedFile, storedFile);
+            }
+            if (!workingFile.isFile()
+                    || workingFile.length() == 0
+                    || workingFile.lastModified() < storedFile.lastModified()) {
+                EncryptedFileStore.decryptToPrivateFile(storedFile, workingFile);
+                workingFile.setLastModified(System.currentTimeMillis());
+            }
+            return workingFile;
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            throw new IllegalStateException("Unable to open protected attachment", e);
+        }
+    }
+
+    /** Encrypts a completed private staging file into its persistent attachment location. */
+    public void protectStoredFile(final Message message, final File cleartextSource)
+            throws IOException, java.security.GeneralSecurityException {
+        final File storedFile = getStoredFile(message);
+        EncryptedFileStore.encryptFile(cleartextSource, storedFile);
+        if (!cleartextSource.equals(storedFile) && cleartextSource.exists()) {
+            cleartextSource.delete();
+        }
+        final File cleartextCache =
+                new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
+                        storedFile.getName() + ".clear");
+        if (cleartextCache.exists()) {
+            cleartextCache.delete();
+        }
+        final File pgpCache =
+                new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
+                        storedFile.getName() + ".pgp");
+        if (pgpCache.exists()) {
+            pgpCache.delete();
         }
     }
 
@@ -686,7 +738,7 @@ public class FileBackend {
             }
             setupRelativeFilePath(message, String.format("%s.%s", message.getUuid(), extension));
         }
-        copyFileToPrivateStorage(mXmppConnectionService.getFileBackend().getFile(message), uri);
+        final File storedFile = getStoredFile(message);\n        copyFileToPrivateStorage(storedFile, uri);\n        try {\n            EncryptedFileStore.encryptFile(storedFile, storedFile);\n        } catch (final IOException | java.security.GeneralSecurityException e) {\n            cleanup(storedFile);\n            throw new FileCopyException(R.string.error_io_exception);\n        }
     }
 
     private String getExtensionFromUri(final Uri uri) {
