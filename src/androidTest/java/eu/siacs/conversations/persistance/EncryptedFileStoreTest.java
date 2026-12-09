@@ -110,7 +110,7 @@ public class EncryptedFileStoreTest {
         EncryptedFileStore.encryptFile(source, encrypted);
         assertTrue(encrypted.isFile());
         assertTrue(encrypted.length() > 0);
-        assertTrue(EncryptedFileStore.verify(encrypted));
+        assertTrue(EncryptedFileStore.verify(encrypted, directory));
         EncryptedFileStore.decryptToPrivateFile(encrypted, restored);
         assertArrayEquals(content, read(restored));
     }
