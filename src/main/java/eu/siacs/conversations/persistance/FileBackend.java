@@ -842,14 +842,9 @@ public class FileBackend {
     }
 
     public Message.StorageLocation getStorageLocation(final String filename, final String mime) {
-        final var appSettings = new AppSettings(mXmppConnectionService.getApplicationContext());
-        if (appSettings.isUseSharedStorage()) {
-            final var file = getSharedStorageLocation(filename, mime);
-            return new Message.StorageLocation(file, true);
-        } else {
-            final var file = getInternalStorageLocation(filename);
-            return new Message.StorageLocation(file, false);
-        }
+        // Received attachments must never be written to shared/public storage automatically.
+        // Explicit user-initiated export is handled separately through Android document APIs.
+        return new Message.StorageLocation(getInternalStorageLocation(filename), false);
     }
 
     private File getSharedStorageLocation(final String filename, final String mime) {
