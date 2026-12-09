@@ -258,9 +258,12 @@ public class PgpDecryptionService {
                                                 + inputFile.getAbsolutePath());
                             }
                             skipNotificationPush = true;
+                            final File protectedPreview =
+                                    mXmppConnectionService.getFileBackend().getFile(message);
                             mXmppConnectionService
                                     .getFileBackend()
-                                    .updateMediaScanner(outputFile, () -> notifyIfPending(message));
+                                    .updateMediaScanner(
+                                            protectedPreview, () -> notifyIfPending(message));
                             break;
                         case OpenPgpApi.RESULT_CODE_USER_INTERACTION_REQUIRED:
                             synchronized (PgpDecryptionService.this) {
