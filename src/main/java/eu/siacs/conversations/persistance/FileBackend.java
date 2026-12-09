@@ -93,6 +93,16 @@ public class FileBackend {
                 Log.w(Config.LOGTAG, "unable to remove stale attachment working copy");
             }
         }
+        final File migrationDirectory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-migration");
+        final File[] migrationFiles = migrationDirectory.listFiles();
+        if (migrationFiles != null) {
+            for (final File file : migrationFiles) {
+                if (file.isFile() && !file.delete()) {
+                    Log.w(Config.LOGTAG, "unable to remove stale migration working copy");
+                }
+            }
+        }
     }
 
     public static long getFileSize(Context context, Uri uri) {
@@ -598,6 +608,8 @@ public class FileBackend {
             }
         }
         message.setRelativeFilePath(new Message.StorageLocation(privateFile, false));
+        // Persist the relocated path so future app launches never fall back to the legacy path.
+        DatabaseBackend.getInstance(mXmppConnectionService).updateMessage(message, true);
         return privateFile;
     }
 
