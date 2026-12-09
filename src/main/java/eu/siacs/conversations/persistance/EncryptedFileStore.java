@@ -55,6 +55,25 @@ public final class EncryptedFileStore {
 
     private EncryptedFileStore() {}
 
+    /** Returns whether a file starts with this store's container signature. */
+    public static boolean isEncryptedContainer(final File file) throws IOException {
+        if (file == null || !file.isFile() || file.length() < MAGIC.length) {
+            return false;
+        }
+        final byte[] signature = new byte[MAGIC.length];
+        try (InputStream input = new BufferedInputStream(new FileInputStream(file))) {
+            int offset = 0;
+            while (offset < signature.length) {
+                final int count = input.read(signature, offset, signature.length - offset);
+                if (count == -1) {
+                    return false;
+                }
+                offset += count;
+            }
+        }
+        return Arrays.equals(MAGIC, signature);
+    }
+
     /**
      * Encrypts a source file into a versioned encrypted container.
      * The destination is replaced only after the complete container is synced successfully.
