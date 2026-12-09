@@ -243,6 +243,12 @@ public class PgpDecryptionService {
                             }
                             final String url = message.getFileParams().url;
                             message.setEncryption(Message.ENCRYPTION_DECRYPTED);
+                            try {
+                                mXmppConnectionService.getFileBackend()
+                                        .protectStoredFile(message, outputFile);
+                            } catch (final java.security.GeneralSecurityException e) {
+                                throw new IOException("Unable to protect decrypted PGP attachment", e);
+                            }
                             mXmppConnectionService.getFileBackend().updateFileParams(message, url);
                             mXmppConnectionService.updateMessage(message);
                             if (!inputFile.delete()) {
