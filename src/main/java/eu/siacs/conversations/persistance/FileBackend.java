@@ -743,7 +743,14 @@ public class FileBackend {
             }
             setupRelativeFilePath(message, String.format("%s.%s", message.getUuid(), extension));
         }
-        final File storedFile = getStoredFile(message);\n        copyFileToPrivateStorage(storedFile, uri);\n        try {\n            EncryptedFileStore.encryptFile(storedFile, storedFile);\n        } catch (final IOException | java.security.GeneralSecurityException e) {\n            cleanup(storedFile);\n            throw new FileCopyException(R.string.error_io_exception);\n        }
+        final File storedFile = getStoredFile(message);
+        copyFileToPrivateStorage(storedFile, uri);
+        try {
+            EncryptedFileStore.encryptFile(storedFile, storedFile);
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            cleanup(storedFile);
+            throw new FileCopyException(R.string.error_io_exception);
+        }
     }
 
     private String getExtensionFromUri(final Uri uri) {
@@ -888,7 +895,14 @@ public class FileBackend {
                     };
             setupRelativeFilePath(message, filename);
         }
-        copyImageToPrivateStorage(getFile(message), image);
+        final File storedFile = getStoredFile(message);
+        copyImageToPrivateStorage(storedFile, image);
+        try {
+            EncryptedFileStore.encryptFile(storedFile, storedFile);
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            cleanup(storedFile);
+            throw new FileCopyException(R.string.error_io_exception);
+        }
         updateFileParams(message);
     }
 
