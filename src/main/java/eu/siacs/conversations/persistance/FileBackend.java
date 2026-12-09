@@ -78,6 +78,31 @@ public class FileBackend {
 
     public FileBackend(XmppConnectionService service) {
         this.mXmppConnectionService = service;
+        cleanupStaleCleartextCache();
+    }
+
+    private void cleanupStaleCleartextCache() {
+        final File directory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+        final File[] files = directory.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (final File file : files) {
+            if (file.isFile() && !file.delete()) {
+                Log.w(Config.LOGTAG, "unable to remove stale attachment working copy");
+            }
+        }
+        final File migrationDirectory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-migration");
+        final File[] migrationFiles = migrationDirectory.listFiles();
+        if (migrationFiles != null) {
+            for (final File file : migrationFiles) {
+                if (file.isFile() && !file.delete()) {
+                    Log.w(Config.LOGTAG, "unable to remove stale migration working copy");
+                }
+            }
+        }
     }
 
     public static long getFileSize(Context context, Uri uri) {
@@ -495,13 +520,24 @@ public class FileBackend {
     }
 
     public boolean deleteFile(Message message) {
-        File file = getFile(message);
-        if (file.delete()) {
-            updateMediaScanner(file);
-            return true;
-        } else {
-            return false;
+        final File storedFile = getStoredFile(message);
+        final boolean deleted = !storedFile.exists() || storedFile.delete();
+        final File cleartextDirectory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+        final String fileName = storedFile.getName();
+        new File(cleartextDirectory, fileName + ".clear").delete();
+        new File(cleartextDirectory, message.getUuid() + ".clear").delete();
+        new File(cleartextDirectory, message.getUuid() + ".pgp").delete();
+        // Remove legacy cache names and the separately protected outgoing PGP payload.
+        new File(cleartextDirectory, fileName + ".clear").delete();
+        new File(cleartextDirectory, fileName + ".pgp").delete();
+        new File(mXmppConnectionService.getCacheDir(), fileName + ".pgp").delete();
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), fileName + ".pgp.ekxn");
+        if (pgpContainer.exists() && !pgpContainer.delete()) {
+            Log.w(Config.LOGTAG, "unable to remove protected PGP attachment payload");
         }
+        return deleted;
     }
 
     public static File getLegacyFileForFilename(final Context context, final String filename) {
@@ -523,31 +559,162 @@ public class FileBackend {
         }
     }
 
+    /** Returns the persistent, app-private on-disk attachment container. */
+    public File getStoredFile(final Message message) {
+        final var storageLocation = message.getRelativeFilePath();
+        final File source;
+        final boolean migrateToPrivate;
+        if (storageLocation != null) {
+            source = storageLocation.file();
+            migrateToPrivate = storageLocation.sharedStorage();
+        } else {
+            Log.w(Config.LOGTAG, "migrating legacy attachment without storage location");
+            source =
+                    getLegacyFileForFilename(
+                            mXmppConnectionService, message.getUuid(), message.getMimeType());
+            migrateToPrivate = true;
+        }
+
+        if (!migrateToPrivate) {
+            return source;
+        }
+
+        // Use the message UUID rather than the supplied filename. Different senders can attach
+        // files with identical names, and those attachments must never overwrite one another.
+        final String extension = MimeUtils.extractRelevantExtension(source.getName());
+        final String privateName =
+                Strings.isNullOrEmpty(extension)
+                        ? message.getUuid()
+                        : message.getUuid() + "." + extension;
+        final File privateFile = getInternalStorageLocation(privateName);
+        if (!source.equals(privateFile) && source.isFile()) {
+            File migrationPlaintext = null;
+            try {
+                File plaintextSource = source;
+                if (EncryptedFileStore.isEncryptedContainer(source)) {
+                    final File migrationDirectory =
+                            new File(mXmppConnectionService.getCacheDir(), "attachment-migration");
+                    if (!migrationDirectory.isDirectory() && !migrationDirectory.mkdirs()) {
+                        throw new IOException("Private attachment migration directory unavailable");
+                    }
+                    migrationPlaintext =
+                            File.createTempFile("ekxn-migrate-", ".tmp", migrationDirectory);
+                    EncryptedFileStore.decryptToPrivateFile(source, migrationPlaintext);
+                    plaintextSource = migrationPlaintext;
+                }
+                EncryptedFileStore.encryptFile(plaintextSource, privateFile);
+                if (!source.delete()) {
+                    Log.w(Config.LOGTAG, "unable to remove legacy attachment after migration");
+                }
+            } catch (final IOException | java.security.GeneralSecurityException e) {
+                throw new IllegalStateException("Unable to migrate legacy attachment", e);
+            } finally {
+                if (migrationPlaintext != null && migrationPlaintext.exists()) {
+                    migrationPlaintext.delete();
+                }
+            }
+        } else if (source.equals(privateFile) && source.isFile()) {
+            try {
+                if (!EncryptedFileStore.isEncryptedContainer(source)) {
+                    EncryptedFileStore.encryptFile(source, source);
+                }
+            } catch (final IOException | java.security.GeneralSecurityException e) {
+                throw new IllegalStateException("Unable to protect legacy attachment", e);
+            }
+        }
+        message.setRelativeFilePath(new Message.StorageLocation(privateFile, false));
+        // Persist the relocated path so future app launches never fall back to the legacy path.
+        DatabaseBackend.getInstance(mXmppConnectionService).updateMessage(message, true);
+        return privateFile;
+    }
+
     public File getFile(final Message message) {
         return getFile(message, true);
     }
 
+    /**
+     * Returns a private cleartext working copy for existing media APIs. Persistent attachment files
+     * are always migrated to the authenticated container before the copy is exposed.
+     */
     public File getFile(final Message message, final boolean cleartext) {
-        final boolean encrypted =
+        final File storedFile = getStoredFile(message);
+        final boolean pgpPayload =
                 !cleartext
                         && (message.getEncryption() == Message.ENCRYPTION_PGP
                                 || message.getEncryption() == Message.ENCRYPTION_DECRYPTED);
-        final var storageLocation = message.getRelativeFilePath();
-        final File file;
-        if (storageLocation != null) {
-            file = storageLocation.file();
-        } else {
-            Log.w(Config.LOGTAG, "accessing old file w/o storage location. inferring from UUID");
-            file =
-                    getLegacyFileForFilename(
-                            mXmppConnectionService, message.getUuid(), message.getMimeType());
+        final File cacheDirectory =
+                new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+        if (!cacheDirectory.isDirectory() && !cacheDirectory.mkdirs()) {
+            throw new IllegalStateException("Private attachment cache is unavailable");
         }
-        if (encrypted) {
-            return new File(
-                    mXmppConnectionService.getCacheDir(),
-                    String.format("%s.%s", file.getName(), "pgp"));
-        } else {
-            return file;
+        final String suffix = pgpPayload ? ".pgp" : ".clear";
+        // Cache names are message-scoped, not filename-scoped, to avoid collisions between
+        // different conversations that contain attachments with the same original filename.
+        final File workingFile = new File(cacheDirectory, message.getUuid() + suffix);
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
+        final File protectedSource =
+                pgpPayload && pgpContainer.isFile() ? pgpContainer : storedFile;
+        try {
+            if (!protectedSource.isFile()) {
+                return workingFile;
+            }
+            if (!EncryptedFileStore.isEncryptedContainer(protectedSource)) {
+                EncryptedFileStore.encryptFile(protectedSource, protectedSource);
+            }
+            if (!workingFile.isFile()
+                    || workingFile.length() == 0
+                    || workingFile.lastModified() < protectedSource.lastModified()) {
+                EncryptedFileStore.decryptToPrivateFile(protectedSource, workingFile);
+                workingFile.setLastModified(System.currentTimeMillis());
+            }
+            return workingFile;
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            throw new IllegalStateException("Unable to open protected attachment", e);
+        }
+    }
+
+    /** Persists the outgoing PGP payload separately, preserving the original local attachment. */
+    public void protectPgpWorkingCopy(final Message message, final File pgpWorkingCopy)
+            throws IOException, java.security.GeneralSecurityException {
+        final File storedFile = getStoredFile(message);
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
+        EncryptedFileStore.encryptFile(pgpWorkingCopy, pgpContainer);
+        if (pgpWorkingCopy.exists()) {
+            pgpWorkingCopy.delete();
+        }
+    }
+
+    /** Encrypts a completed private staging file into its persistent attachment location. */
+    public void protectStoredFile(final Message message, final File cleartextSource)
+            throws IOException, java.security.GeneralSecurityException {
+        final File storedFile = getStoredFile(message);
+        final File source =
+                cleartextSource != null && cleartextSource.isFile() ? cleartextSource : storedFile;
+        if (!source.isFile()) {
+            throw new IOException("Completed attachment staging file is missing");
+        }
+        EncryptedFileStore.encryptFile(source, storedFile);
+        if (!source.equals(storedFile) && source.exists()) {
+            source.delete();
+        }
+        final File cleartextCache =
+                new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
+                        message.getUuid() + ".clear");
+        if (cleartextCache.exists()) {
+            cleartextCache.delete();
+        }
+        final File pgpCache =
+                new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
+                        message.getUuid() + ".pgp");
+        if (pgpCache.exists()) {
+            pgpCache.delete();
+        }
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
+        if (pgpContainer.exists()) {
+            pgpContainer.delete();
         }
     }
 
@@ -567,7 +734,26 @@ public class FileBackend {
                         getLegacyFileForFilename(
                                 mXmppConnectionService, relativeFilePath.path, mime);
             }
-            attachments.add(Attachment.of(relativeFilePath.uuid, file, mime));
+            try {
+                if (file.isFile() && EncryptedFileStore.isEncryptedContainer(file)) {
+                    final File cacheDirectory =
+                            new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+                    if (!cacheDirectory.isDirectory() && !cacheDirectory.mkdirs()) {
+                        throw new IOException("Private attachment cache is unavailable");
+                    }
+                    final File preview = new File(cacheDirectory, file.getName() + ".clear");
+                    if (!preview.isFile()
+                            || preview.lastModified() < file.lastModified()) {
+                        EncryptedFileStore.decryptToPrivateFile(file, preview);
+                        preview.setLastModified(System.currentTimeMillis());
+                    }
+                    attachments.add(Attachment.of(relativeFilePath.uuid, preview, mime));
+                } else {
+                    attachments.add(Attachment.of(relativeFilePath.uuid, file, mime));
+                }
+            } catch (final IOException | java.security.GeneralSecurityException e) {
+                Log.e(Config.LOGTAG, "unable to prepare protected attachment preview", e);
+            }
         }
         return attachments;
     }
@@ -686,7 +872,14 @@ public class FileBackend {
             }
             setupRelativeFilePath(message, String.format("%s.%s", message.getUuid(), extension));
         }
-        copyFileToPrivateStorage(mXmppConnectionService.getFileBackend().getFile(message), uri);
+        final File storedFile = getStoredFile(message);
+        copyFileToPrivateStorage(storedFile, uri);
+        try {
+            EncryptedFileStore.encryptFile(storedFile, storedFile);
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            cleanup(storedFile);
+            throw new FileCopyException(R.string.error_io_exception);
+        }
     }
 
     private String getExtensionFromUri(final Uri uri) {
@@ -831,7 +1024,14 @@ public class FileBackend {
                     };
             setupRelativeFilePath(message, filename);
         }
-        copyImageToPrivateStorage(getFile(message), image);
+        final File storedFile = getStoredFile(message);
+        copyImageToPrivateStorage(storedFile, image);
+        try {
+            EncryptedFileStore.encryptFile(storedFile, storedFile);
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            cleanup(storedFile);
+            throw new FileCopyException(R.string.error_io_exception);
+        }
         updateFileParams(message);
     }
 
@@ -842,14 +1042,9 @@ public class FileBackend {
     }
 
     public Message.StorageLocation getStorageLocation(final String filename, final String mime) {
-        final var appSettings = new AppSettings(mXmppConnectionService.getApplicationContext());
-        if (appSettings.isUseSharedStorage()) {
-            final var file = getSharedStorageLocation(filename, mime);
-            return new Message.StorageLocation(file, true);
-        } else {
-            final var file = getInternalStorageLocation(filename);
-            return new Message.StorageLocation(file, false);
-        }
+        // Received attachments must never be written to shared/public storage automatically.
+        // Explicit user-initiated export is handled separately through Android document APIs.
+        return new Message.StorageLocation(getInternalStorageLocation(filename), false);
     }
 
     private File getSharedStorageLocation(final String filename, final String mime) {
