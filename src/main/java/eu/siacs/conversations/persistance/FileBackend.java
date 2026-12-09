@@ -636,7 +636,26 @@ public class FileBackend {
                         getLegacyFileForFilename(
                                 mXmppConnectionService, relativeFilePath.path, mime);
             }
-            attachments.add(Attachment.of(relativeFilePath.uuid, file, mime));
+            try {
+                if (file.isFile() && EncryptedFileStore.isEncryptedContainer(file)) {
+                    final File cacheDirectory =
+                            new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
+                    if (!cacheDirectory.isDirectory() && !cacheDirectory.mkdirs()) {
+                        throw new IOException("Private attachment cache is unavailable");
+                    }
+                    final File preview = new File(cacheDirectory, file.getName() + ".clear");
+                    if (!preview.isFile()
+                            || preview.lastModified() < file.lastModified()) {
+                        EncryptedFileStore.decryptToPrivateFile(file, preview);
+                        preview.setLastModified(System.currentTimeMillis());
+                    }
+                    attachments.add(Attachment.of(relativeFilePath.uuid, preview, mime));
+                } else {
+                    attachments.add(Attachment.of(relativeFilePath.uuid, file, mime));
+                }
+            } catch (final IOException | java.security.GeneralSecurityException e) {
+                Log.e(Config.LOGTAG, "unable to prepare protected attachment preview", e);
+            }
         }
         return attachments;
     }
