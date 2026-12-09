@@ -254,14 +254,17 @@ public final class EncryptedFileStore {
         }
     }
 
-    /** Returns true only when the entire container, including its authenticated footer, is valid. */
-    public static boolean verify(final File encryptedSource)
+    /**
+     * Verifies a complete container by decrypting it to a temporary file in a caller-supplied
+     * private directory. The temporary plaintext is deleted before returning.
+     */
+    public static boolean verify(final File encryptedSource, final File privateDirectory)
             throws IOException, GeneralSecurityException {
-        final File parent = encryptedSource == null ? null : encryptedSource.getAbsoluteFile().getParentFile();
-        if (parent == null) {
-            throw new IOException("Encrypted attachment is unavailable");
+        if (privateDirectory == null
+                || (!privateDirectory.isDirectory() && !privateDirectory.mkdirs())) {
+            throw new IOException("Private verification directory is unavailable");
         }
-        final File temporary = File.createTempFile("ekxn-verify-", ".tmp", parent);
+        final File temporary = File.createTempFile("ekxn-verify-", ".tmp", privateDirectory);
         try {
             decryptToPrivateFile(encryptedSource, temporary);
             return true;
@@ -432,7 +435,7 @@ public final class EncryptedFileStore {
             Os.rename(temporary.getAbsolutePath(), destination.getAbsolutePath());
             final java.io.FileDescriptor directory =
                     Os.open(destination.getAbsoluteFile().getParent(),
-                            OsConstants.O_RDONLY | OsConstants.O_DIRECTORY, 0);
+                            OsConstants.O_RDONLY, 0);
             try {
                 Os.fsync(directory);
             } finally {
