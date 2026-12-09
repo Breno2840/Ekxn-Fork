@@ -622,23 +622,38 @@ public class FileBackend {
         }
         final String suffix = pgpPayload ? ".pgp" : ".clear";
         final File workingFile = new File(cacheDirectory, storedFile.getName() + suffix);
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
+        final File protectedSource =
+                pgpPayload && pgpContainer.isFile() ? pgpContainer : storedFile;
         try {
-            if (!storedFile.isFile()) {
+            if (!protectedSource.isFile()) {
                 return workingFile;
             }
-            if (!EncryptedFileStore.isEncryptedContainer(storedFile)) {
-                // Legacy attachment: encrypt in place atomically before any cleartext reader uses it.
-                EncryptedFileStore.encryptFile(storedFile, storedFile);
+            if (!EncryptedFileStore.isEncryptedContainer(protectedSource)) {
+                EncryptedFileStore.encryptFile(protectedSource, protectedSource);
             }
             if (!workingFile.isFile()
                     || workingFile.length() == 0
-                    || workingFile.lastModified() < storedFile.lastModified()) {
-                EncryptedFileStore.decryptToPrivateFile(storedFile, workingFile);
+                    || workingFile.lastModified() < protectedSource.lastModified()) {
+                EncryptedFileStore.decryptToPrivateFile(protectedSource, workingFile);
                 workingFile.setLastModified(System.currentTimeMillis());
             }
             return workingFile;
         } catch (final IOException | java.security.GeneralSecurityException e) {
             throw new IllegalStateException("Unable to open protected attachment", e);
+        }
+    }
+
+    /** Persists the outgoing PGP payload separately, preserving the original local attachment. */
+    public void protectPgpWorkingCopy(final Message message, final File pgpWorkingCopy)
+            throws IOException, java.security.GeneralSecurityException {
+        final File storedFile = getStoredFile(message);
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
+        EncryptedFileStore.encryptFile(pgpWorkingCopy, pgpContainer);
+        if (pgpWorkingCopy.exists()) {
+            pgpWorkingCopy.delete();
         }
     }
 
@@ -666,6 +681,11 @@ public class FileBackend {
                         storedFile.getName() + ".pgp");
         if (pgpCache.exists()) {
             pgpCache.delete();
+        }
+        final File pgpContainer =
+                new File(storedFile.getParentFile(), storedFile.getName() + ".pgp.ekxn");
+        if (pgpContainer.exists()) {
+            pgpContainer.delete();
         }
     }
 
