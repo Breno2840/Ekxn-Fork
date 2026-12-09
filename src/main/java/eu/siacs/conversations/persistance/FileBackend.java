@@ -585,9 +585,14 @@ public class FileBackend {
     public void protectStoredFile(final Message message, final File cleartextSource)
             throws IOException, java.security.GeneralSecurityException {
         final File storedFile = getStoredFile(message);
-        EncryptedFileStore.encryptFile(cleartextSource, storedFile);
-        if (!cleartextSource.equals(storedFile) && cleartextSource.exists()) {
-            cleartextSource.delete();
+        final File source =
+                cleartextSource != null && cleartextSource.isFile() ? cleartextSource : storedFile;
+        if (!source.isFile()) {
+            throw new IOException("Completed attachment staging file is missing");
+        }
+        EncryptedFileStore.encryptFile(source, storedFile);
+        if (!source.equals(storedFile) && source.exists()) {
+            source.delete();
         }
         final File cleartextCache =
                 new File(new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext"),
