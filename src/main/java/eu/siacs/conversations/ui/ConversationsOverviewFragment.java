@@ -441,6 +441,9 @@ public class ConversationsOverviewFragment extends XmppFragment {
         this.binding.fab.setOnClickListener(
                 (view) -> StartConversationActivity.launch(getActivity()));
 
+        this.binding.accountAvatar.setOnClickListener(
+                view -> AccountUtils.launchManageAccounts(requireXmppActivity()));
+
         this.conversationsAdapter =
                 new ConversationAdapter(requireXmppActivity(), this.conversations);
         this.conversationsAdapter.setConversationClickListener(
@@ -649,6 +652,7 @@ public class ConversationsOverviewFragment extends XmppFragment {
                             + " or activity was null");
             return;
         }
+        updateAccountAvatar();
         this.binding.searchBar.invalidateMenu();
         this.requireXmppActivity()
                 .xmppConnectionService
@@ -673,6 +677,24 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 setScrollPosition(scrollState);
             }
         }
+    }
+
+    private void updateAccountAvatar() {
+        if (binding == null) {
+            return;
+        }
+        final var service = requireXmppActivity().xmppConnectionService;
+        if (service == null) {
+            return;
+        }
+        final var account =
+                Iterables.tryFind(service.getAccounts(), a -> a != null && a.isEnabled())
+                        .orNull();
+        if (account == null) {
+            binding.accountAvatar.setImageResource(R.drawable.ic_person_24dp);
+            return;
+        }
+        AvatarWorkerTask.loadAvatar(account, binding.accountAvatar, R.dimen.avatar);
     }
 
     private void toggleHintVisibility() {
