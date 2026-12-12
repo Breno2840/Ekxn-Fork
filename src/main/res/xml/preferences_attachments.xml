@@ -7,7 +7,9 @@
         android:key="use_shared_storage"
         android:summary="@string/pref_save_to_gallery_summary"
         android:title="@string/pref_save_to_gallery" />
-    <PreferenceCategory android:title="@string/pref_category_receiving">
+    <PreferenceCategory
+        android:icon="@drawable/ic_download_24dp"
+        android:title="@string/pref_category_receiving">
         <ListPreference
             android:defaultValue="@integer/auto_accept_filesize"
             android:icon="@drawable/ic_download_24dp"
@@ -15,7 +17,9 @@
             android:title="@string/pref_automatic_download"
             app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_category_sending">
+    <PreferenceCategory
+        android:icon="@drawable/ic_upload_24dp"
+        android:title="@string/pref_category_sending">
         <ListPreference
             android:defaultValue="@string/picture_compression"
             android:entries="@array/picture_compression_entries"
