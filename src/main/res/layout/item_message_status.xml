@@ -7,9 +7,9 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="8dp"
-        android:paddingTop="5dp"
+        android:paddingTop="8dp"
         android:paddingRight="8dp"
-        android:paddingBottom="5dp">
+        android:paddingBottom="8dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/load_more_messages"
