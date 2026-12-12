@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <PreferenceCategory android:title="@string/pref_category_server_connection">
+    <PreferenceCategory
+        android:icon="@drawable/ic_settings_ethernet_24dp"
+        android:title="@string/pref_category_server_connection">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/show_connection_options"
             android:icon="@drawable/ic_settings_24dp"
@@ -17,6 +19,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:icon="@drawable/ic_group_24dp"
         android:key="groups_and_conferences"
         android:title="@string/group_chats_and_channels">
         <ListPreference
