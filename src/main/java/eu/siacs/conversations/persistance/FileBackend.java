@@ -78,10 +78,9 @@ public class FileBackend {
 
     public FileBackend(XmppConnectionService service) {
         this.mXmppConnectionService = service;
-        cleanupStaleCleartextCache();
     }
 
-    private void cleanupStaleCleartextCache() {
+    public void cleanupStaleCleartextCache() {
         final File directory =
                 new File(mXmppConnectionService.getCacheDir(), "attachment-cleartext");
         final File[] files = directory.listFiles();
