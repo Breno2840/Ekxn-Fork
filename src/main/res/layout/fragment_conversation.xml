@@ -87,8 +87,8 @@
                     android:background="@drawable/background_message_bubble"
                     android:backgroundTint="?colorTertiaryContainer"
                     android:orientation="vertical"
-                    android:paddingHorizontal="4dp"
-                    android:elevation="1dp">
+                    android:paddingHorizontal="2dp"
+                    android:elevation="0dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/emoji_button"
@@ -99,7 +99,7 @@
                         android:layout_centerVertical="true"
                         android:contentDescription="Abrir Emojis"
                         app:icon="@drawable/ic_emoji_24dp"
-                        app:iconSize="24dp"
+                        app:iconSize="20dp"
                         app:iconTint="?colorOnTertiaryContainer" />
 
                     <LinearLayout
@@ -108,7 +108,7 @@
                         android:layout_toEndOf="@+id/emoji_button"
                         android:layout_toStartOf="@+id/attach_button"
                         android:layout_centerVertical="true"
-                        android:layout_marginVertical="2sp"
+                        android:layout_marginVertical="0dp"
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:orientation="vertical">
@@ -117,7 +117,7 @@
                             android:id="@+id/text_input_hint"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="4sp"
+                            android:layout_marginBottom="2dp"
                             android:maxLines="1"
                             android:textAppearance="?textAppearanceBodySmall"
                             android:textColor="?colorOnTertiaryContainer"
@@ -144,7 +144,7 @@
                             android:imeOptions="flagNoExtractUi|actionSend"
                             android:inputType="textShortMessage|textMultiLine|textCapSentences"
                             android:maxLines="8"
-                            android:minHeight="32dp"
+                            android:minHeight="40dp"
                             android:minLines="1"
                             android:textColor="?colorOnTertiaryContainer"
                             android:textColorHint="@color/hint_on_tertiary_container"
