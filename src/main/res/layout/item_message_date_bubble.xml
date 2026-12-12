@@ -6,7 +6,7 @@
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingVertical="8dp">
+        android:paddingVertical="4dp">
 
         <LinearLayout
             android:id="@+id/message_box"
@@ -15,14 +15,14 @@
             android:layout_centerHorizontal="true"
             android:background="@drawable/background_message_separator"
             android:backgroundTint="?colorPrimaryContainer"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp">
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp">
 
             <TextView
                 android:id="@+id/message_body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="?textAppearanceBodyMedium"
+                android:textAppearance="?textAppearanceBodySmall"
                 android:textColor="?colorOnPrimaryContainer"
                 tools:text="Yesterday" />
         </LinearLayout>
