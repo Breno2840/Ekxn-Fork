@@ -18,6 +18,7 @@
             android:layout_height="50dp"
             android:layout_alignParentStart="true"
             android:contentDescription="@string/account_image_description"
+            android:scaleType="centerCrop"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
 
         <LinearLayout
