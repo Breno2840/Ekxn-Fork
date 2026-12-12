@@ -29,6 +29,7 @@
             android:longClickable="true"
             android:minHeight="@dimen/bubble_avatar_size"
             app:layout_constrainedWidth="true"
+            app:layout_constraintWidth_max="@dimen/message_bubble_max_width"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@id/message_photo"
