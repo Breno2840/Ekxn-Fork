@@ -8,7 +8,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:minWidth="108dp"
+        android:minWidth="88dp"
+        android:paddingHorizontal="4dp"
         android:orientation="vertical">
 
         <com.google.android.material.button.MaterialButton
@@ -16,8 +17,10 @@
             style="?attr/materialIconButtonFilledTonalStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            app:iconSize="40dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:padding="0dp"
+            app:iconSize="24dp"
             tools:icon="@drawable/ic_description_24dp" />
 
         <TextView
@@ -25,12 +28,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="2sp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:gravity="top|center"
             android:maxLines="2"
-            android:minHeight="32sp"
-            android:textAppearance="?textAppearanceCaption"
+            android:minHeight="28sp"
+            android:textAppearance="?textAppearanceBodySmall"
             tools:text="Voice recording" />
     </LinearLayout>
 </layout>
