@@ -2,7 +2,9 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
 
-    <PreferenceCategory android:title="@string/backup">
+    <PreferenceCategory
+        android:icon="@drawable/ic_archive_24dp"
+        android:title="@string/backup">
         <ListPreference
             android:defaultValue="@integer/automatic_message_deletion"
             android:icon="@drawable/ic_calendar_month_24dp"
@@ -17,7 +19,9 @@
     </PreferenceCategory>
 
 
-    <PreferenceCategory android:title="@string/restore">
+    <PreferenceCategory
+        android:icon="@drawable/ic_unarchive_24dp"
+        android:title="@string/restore">
 
         <Preference
             android:icon="@drawable/ic_unarchive_24dp"
@@ -31,7 +35,9 @@
         </Preference>
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="@string/pref_category_backup_storage">
+    <PreferenceCategory
+        android:icon="@drawable/ic_folder_open_24dp"
+        android:title="@string/pref_category_backup_storage">
         <Preference
             android:icon="@drawable/ic_folder_open_24dp"
             android:key="backup_location"
