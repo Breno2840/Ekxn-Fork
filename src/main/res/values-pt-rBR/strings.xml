@@ -944,7 +944,7 @@
     <string name="title_activity_share_with">Compartilhar com…</string>
     <string name="action_archive_chat">Arquivar conversa</string>
     <string name="title_activity_new_chat">Nova conversa</string>
-    <string name="send_encrypted_message">Enviar mensagem criptografada</string>
+    <string name="send_encrypted_message">Mensagem criptografada</string>
     <string name="account_state_logged_out">Desconectada</string>
     <string name="remove_bookmark">Gostaria de remover o favorito de %s?</string>
     <string name="unsupported_operation">Operação não suportada</string>
