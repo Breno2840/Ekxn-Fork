@@ -73,8 +73,8 @@
                 android:layout_height="wrap_content"
                 android:layout_alignWithParentIfMissing="true"
                 android:layout_above="@+id/attachment_choices"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="4dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
                 android:background="?colorSurface">
 
                 <RelativeLayout
@@ -87,7 +87,7 @@
                     android:background="@drawable/background_message_bubble"
                     android:backgroundTint="?colorTertiaryContainer"
                     android:orientation="vertical"
-                    android:paddingHorizontal="2dp"
+                    android:paddingHorizontal="6dp"
                     android:elevation="0dp">
 
                     <com.google.android.material.button.MaterialButton
@@ -144,7 +144,7 @@
                             android:imeOptions="flagNoExtractUi|actionSend"
                             android:inputType="textShortMessage|textMultiLine|textCapSentences"
                             android:maxLines="8"
-                            android:minHeight="40dp"
+                            android:minHeight="44dp"
                             android:minLines="1"
                             android:textColor="?colorOnTertiaryContainer"
                             android:textColorHint="@color/hint_on_tertiary_container"
