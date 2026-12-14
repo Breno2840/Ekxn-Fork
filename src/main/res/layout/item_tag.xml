@@ -6,8 +6,8 @@
     android:background="@drawable/background_label"
     android:backgroundTint="@color/green_700"
     android:maxLines="1"
-    android:minHeight="10dp"
-    android:paddingHorizontal="8dp"
+    android:minHeight="28dp"
+    android:paddingHorizontal="10dp"
     android:textAppearance="?textAppearanceLabelMedium"
     android:textColor="@android:color/white"
     tools:text="Friends" />
