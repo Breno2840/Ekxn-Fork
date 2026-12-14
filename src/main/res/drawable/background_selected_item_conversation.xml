@@ -9,8 +9,8 @@
         <shape>
             <solid android:color="?colorSurfaceContainerHighest" />
             <corners
-                android:bottomRightRadius="16dp"
-                android:topRightRadius="16dp" />
+                android:bottomRightRadius="18dp"
+                android:topRightRadius="18dp" />
         </shape>
     </item>
 </layer-list>

@@ -3,7 +3,7 @@
 
     <solid android:color="?colorSurfaceInverse" />
 
-    <corners android:radius="8dp" />
+    <corners android:radius="14dp" />
 
     <padding
         android:bottom="0dip"

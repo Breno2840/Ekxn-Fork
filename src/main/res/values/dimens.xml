@@ -41,12 +41,12 @@
     <dimen name="local_video_preview_width">96dp</dimen>
     <dimen name="rtp_session_duration_top_margin">24dp</dimen>
 
-    <dimen name="bubble_horizontal_padding">10dp</dimen>
+    <dimen name="bubble_horizontal_padding">12dp</dimen>
     <dimen name="message_bubble_max_width">300dp</dimen>
-    <dimen name="bubble_vertical_padding">3dp</dimen>
+    <dimen name="bubble_vertical_padding">4dp</dimen>
     <dimen name="bubble_vertical_padding_minimum">0dp</dimen>
     <dimen name="bubble_avatar_size">36dp</dimen>
-    <dimen name="bubble_avatar_distance">6dp</dimen>
+    <dimen name="bubble_avatar_distance">8dp</dimen>
 
     <!-- will get overwritten with 'true' on screens larger than w384dp -->
     <bool name="last_seen_full_text">false</bool>
