@@ -32,7 +32,7 @@
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
             android:layout_gravity="end|bottom"
-            android:layout_margin="16dp"
+            android:layout_margin="20dp"
             android:contentDescription="@string/action_unfix_from_location"
             android:src="@drawable/ic_directions_24dp" />
     </RelativeLayout>
