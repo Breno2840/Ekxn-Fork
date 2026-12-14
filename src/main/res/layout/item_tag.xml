@@ -4,10 +4,10 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/background_label"
-    android:backgroundTint="@color/green_700"
+    android:backgroundTint="?colorSecondaryContainer"
     android:maxLines="1"
     android:minHeight="28dp"
     android:paddingHorizontal="10dp"
     android:textAppearance="?textAppearanceLabelMedium"
-    android:textColor="@android:color/white"
+    android:textColor="?colorOnSecondaryContainer"
     tools:text="Friends" />

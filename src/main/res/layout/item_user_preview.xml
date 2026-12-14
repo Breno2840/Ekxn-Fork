@@ -12,7 +12,7 @@
             android:id="@+id/avatar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="fitXY"
+            android:scaleType="centerCrop"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersLight" />
     </eu.siacs.conversations.ui.widget.SquareFrameLayout>
 </layout>
