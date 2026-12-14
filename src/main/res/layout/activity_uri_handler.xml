@@ -5,7 +5,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="?colorSurface"
-        android:padding="24dp">
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="32dp">
 
         <ProgressBar
             android:id="@+id/progress"
@@ -21,8 +22,9 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/progress"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="16dp"
-            android:gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:layout_marginHorizontal="12dp"
+            android:gravity="center"
             android:textAppearance="?textAppearanceBodyMedium"
             android:textColor="?colorError"
             android:visibility="invisible" />

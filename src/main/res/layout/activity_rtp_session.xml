@@ -50,25 +50,25 @@
                 android:id="@+id/with"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:layout_marginRight="16dp"
-                android:textAppearance="?textAppearanceDisplayLarge"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:textAppearance="?textAppearanceHeadlineMedium"
                 tools:text="Juliet Capulet" />
 
             <TextView
                 android:id="@+id/with_jid"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginRight="16dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="24dp"
                 android:textAppearance="?textAppearanceBodyMedium"
                 android:visibility="visible"
                 tools:text="jcapulet@example.com" />
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="32dp" />
+                android:layout_height="24dp" />
 
 
         </com.google.android.material.appbar.AppBarLayout>
@@ -194,7 +194,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="28dp">
 
             <RelativeLayout
                 android:layout_width="288dp"
@@ -286,7 +286,8 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_margin="8dp"
+            android:layout_margin="12dp"
+            android:alpha="0.72"
             android:text="@string/using_account"
             android:textAppearance="?textAppearanceLabelMedium" />
 
