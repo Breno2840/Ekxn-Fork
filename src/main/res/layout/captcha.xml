@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="?dialogPreferredPadding">
+    android:paddingHorizontal="?dialogPreferredPadding"
+    android:paddingVertical="20dp">
 
     <ImageView
         android:id="@+id/captcha"
@@ -15,7 +16,7 @@
         android:id="@+id/input"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:hint="@string/captcha_hint"
         android:inputType="textNoSuggestions">
 

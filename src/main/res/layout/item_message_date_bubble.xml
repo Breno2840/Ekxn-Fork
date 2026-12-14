@@ -6,7 +6,7 @@
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingVertical="6dp">
+        android:paddingVertical="8dp">
 
         <LinearLayout
             android:id="@+id/message_box"
@@ -15,7 +15,7 @@
             android:layout_centerHorizontal="true"
             android:background="@drawable/background_message_separator"
             android:backgroundTint="?colorPrimaryContainer"
-            android:paddingHorizontal="14dp"
+            android:paddingHorizontal="16dp"
             android:paddingVertical="6dp">
 
             <TextView
