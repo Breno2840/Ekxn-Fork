@@ -13,7 +13,6 @@
         android:minHeight="56dp"
         android:focusable="true"
         android:layout_marginHorizontal="16dp"
-        android:minHeight="48dp"
         android:paddingHorizontal="12dp"
         android:imeOptions="flagNoExtractUi|actionSearch"
         android:inputType="textEmailAddress|textNoSuggestions"/>
