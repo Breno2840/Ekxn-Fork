@@ -10,12 +10,21 @@ import com.google.common.base.Strings;
 
 import eu.siacs.conversations.BuildConfig;
 import eu.siacs.conversations.R;
+import eu.siacs.conversations.utils.AccountUtils;
 
 public class MainSettingsFragment extends PreferenceFragmentCompat {
 
     @Override
     public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
         setPreferencesFromResource(R.xml.preferences_main, rootKey);
+        final var manageAccounts = findPreference("manage_accounts");
+        if (manageAccounts != null) {
+            manageAccounts.setOnPreferenceClickListener(
+                    preference -> {
+                        AccountUtils.launchManageAccounts(requireActivity());
+                        return true;
+                    });
+        }
         final var about = findPreference("about");
         final var connection = findPreference("connection");
         final var up = findPreference("up");
