@@ -76,3 +76,18 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e teste visual no dispositivo: **pendentes**.
+
+## Correção de recurso da tela de boas-vindas
+
+**Arquivos:**
+- `src/main/res/values/strings.xml`
+- `src/conversations/res/values-pt-rBR/strings.xml`
+
+- Adicionado o texto padrão em inglês `welcome_action_header`, usado pelo novo layout em todas as configurações de idioma.
+- Incluída a tradução de `i_already_have_an_account` para português do Brasil, evitando que o botão secundário apareça em inglês.
+- A correção é restrita aos recursos de texto da tela de boas-vindas; nenhuma lógica de conta ou criptografia foi alterada.
+
+## Validação da correção de compilação
+
+- Corrigida a referência de recurso sem valor padrão identificada na revisão do layout.
+- Nova compilação: **pendente de execução**.
