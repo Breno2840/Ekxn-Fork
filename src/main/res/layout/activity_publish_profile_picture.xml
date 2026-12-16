@@ -10,7 +10,7 @@
                     <ImageView android:id="@+id/account_image" android:layout_width="@dimen/publish_avatar_size" android:layout_height="@dimen/publish_avatar_size" android:contentDescription="@string/your_avatar_tap_to_select_new_avatar" />
                 </FrameLayout>
                 <Button android:id="@+id/generate_avatar_button" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" android:text="Gerar Avatar Aleatório" />
-                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/contact_only" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginVertical="12dp" android:text="@string/show_to_contacts_only" />
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/contact_only" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginVertical="12dp" android:checked="true" android:text="@string/show_to_contacts_only" />
                 <TextView android:id="@+id/hint_or_warning" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginVertical="12dp" android:textAppearance="?textAppearanceBodyMedium" android:textColor="?colorError" tools:text="@string/error_saving_avatar" />
             </LinearLayout>
         </ScrollView>
