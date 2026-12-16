@@ -134,3 +134,13 @@ Branch: `security/encrypted-local-database`
 - Mantido o título curto **“Adicionar conta”** para evitar que o texto ocupe a largura excessiva da tela.
 - Nenhuma navegação, autenticação, lógica de contas ou criptografia foi modificada.
 - Build e teste visual desta alteração: **pendentes**.
+
+## Tela de adicionar conta sem barra de título
+
+**Arquivo:** `src/main/java/eu/siacs/conversations/ui/EditAccountActivity.java`
+
+- Na entrada **Já tenho uma conta**, removidos o título da ActionBar e o ícone de seta/voltar da toolbar.
+- O retorno passa a ser feito pelo botão ou gesto Voltar do Android; o fluxo existente de limpeza/retorno da Activity continua sendo executado.
+- A tela de cadastro de nova conta e a tela de detalhes de contas existentes mantêm seus títulos e navegação próprios.
+- Nenhuma lógica de autenticação, contas ou criptografia foi alterada.
+- Build e teste no dispositivo: **pendentes**.
