@@ -158,7 +158,6 @@ public class EditAccountActivity extends OmemoActivity
                                         getApplicationContext(),
                                         PublishProfilePictureActivity.class);
                         intent.putExtra(EXTRA_ACCOUNT, mAccount.getJid().asBareJid().toString());
-                        intent.putExtra(PublishProfilePictureActivity.EXTRA_PICK_AVATAR, true);
                         startActivity(intent);
                     }
                 }
