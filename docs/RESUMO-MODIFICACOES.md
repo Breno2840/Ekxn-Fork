@@ -44,3 +44,18 @@ Branch: `security/encrypted-local-database`
 
 - Alteração registrada na branch indicada.
 - Build de todas as variantes e instalação lado a lado com o original: **pendentes**.
+
+## Correção de dimensionamento da tela de conversa
+
+**Arquivo:** `src/main/res/layout/fragment_conversation.xml`
+
+- A área principal abaixo da barra superior passou a usar `0dp` com `layout_weight="1"`, ocupando somente o espaço vertical restante no `LinearLayout`.
+- A lista `messages_view` passou de `wrap_content` para `match_parent`, mantendo as regras existentes de posicionamento acima do snackbar.
+- A alteração corrige a distribuição de altura da tela durante a recriação da interface, inclusive na troca entre orientação horizontal e vertical.
+- Mantidos os balões, a barra de digitação, anexos, botão de envio, controles de áudio, emojis e demais comportamentos existentes.
+- Nenhum código de criptografia, persistência ou envio de mensagens foi modificado.
+
+## Validação da correção de orientação
+
+- Alteração registrada na branch `security/encrypted-local-database`.
+- Build Android e teste físico alternando orientação: **pendentes**.
