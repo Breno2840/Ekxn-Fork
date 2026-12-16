@@ -16,7 +16,7 @@
  * specific prior written permission.
  *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED,
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
  * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
  * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
@@ -82,7 +82,6 @@ import eu.siacs.conversations.ui.util.PendingActionHelper;
 import eu.siacs.conversations.ui.util.PendingItem;
 import eu.siacs.conversations.ui.util.ScrollState;
 import eu.siacs.conversations.ui.widget.AccountPickerDialog;
-import eu.siacs.conversations.utils.AccountUtils;
 import eu.siacs.conversations.utils.CharSequences;
 import eu.siacs.conversations.utils.XmppUriLauncher;
 import eu.siacs.conversations.xmpp.manager.BookmarkManager;
@@ -175,24 +174,15 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 @Override
                 public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                     menuInflater.inflate(R.menu.fragment_global, menu);
-                    AccountUtils.showHideMenuItems(menu);
                 }
 
                 @Override
                 public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                    final var id = menuItem.getItemId();
-                    if (id == R.id.action_settings) {
+                    if (menuItem.getItemId() == R.id.action_settings) {
                         startActivity(new Intent(requireContext(), SettingsActivity.class));
                         return true;
-                    } else if (id == R.id.action_accounts) {
-                        AccountUtils.launchManageAccounts(requireXmppActivity());
-                        return true;
-                    } else if (id == R.id.action_account) {
-                        AccountUtils.launchManageAccount(requireXmppActivity());
-                        return true;
-                    } else {
-                        return false;
                     }
+                    return false;
                 }
             };
 
