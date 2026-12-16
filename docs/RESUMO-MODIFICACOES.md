@@ -59,3 +59,20 @@ Branch: `security/encrypted-local-database`
 
 - Alteração registrada na branch `security/encrypted-local-database`.
 - Build Android e teste físico alternando orientação: **pendentes**.
+
+## Reformulação da tela de boas-vindas
+
+**Arquivos:**
+- `src/conversations/res/layout/activity_welcome.xml`
+- `src/conversations/res/values-pt-rBR/strings.xml`
+
+- A tela passa a apresentar a mensagem **“Conversas que conectam.”** e uma explicação em linguagem mais simples sobre a rede aberta e o uso de contas compatíveis.
+- Incluído o convite **“Vamos começar?”** antes das ações.
+- Reorganizado o conteúdo com o logotipo centralizado, espaçamento mais amplo e botões de largura integral: ação principal preenchida e ação secundária contornada.
+- Mantidos os IDs dos botões e os listeners existentes em `WelcomeActivity`; criar conta continua abrindo a seleção de servidor e usar conta existente mantém o fluxo anterior.
+- O logotipo não foi redesenhado nem substituído. A tela continua usando `@drawable/main_logo`, preservando os arquivos PNG existentes em diferentes densidades.
+
+## Validação da tela de boas-vindas
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e teste visual no dispositivo: **pendentes**.
