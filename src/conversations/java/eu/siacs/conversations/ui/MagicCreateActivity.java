@@ -47,8 +47,14 @@ public class MagicCreateActivity extends XmppActivity implements TextWatcher {
         this.binding = DataBindingUtil.setContentView(this, R.layout.activity_magic_create);
         Activities.setStatusAndNavigationBarColors(this, binding.getRoot());
         setSupportActionBar(this.binding.toolbar);
-        configureActionBar(getSupportActionBar(), this.domain == null);
+        configureActionBar(getSupportActionBar(), false);
         setTitle(null);
+        final androidx.appcompat.app.ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowTitleEnabled(false);
+            actionBar.setDisplayHomeAsUpEnabled(false);
+        }
+        binding.toolbar.setNavigationIcon(null);
         if (username != null && domain != null) {
             binding.title.setText(R.string.your_server_invitation);
             binding.instructions.setText(getString(R.string.magic_create_text_fixed, domain));
