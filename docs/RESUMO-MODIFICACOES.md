@@ -91,3 +91,28 @@ Branch: `security/encrypted-local-database`
 
 - Corrigida a referência de recurso sem valor padrão identificada na revisão do layout.
 - Nova compilação: **pendente de execução**.
+
+
+## Reformulação do fluxo inicial e das telas de conta
+
+**Arquivos:**
+- `src/conversations/res/layout/activity_welcome.xml`
+- `src/conversations/res/layout/activity_pick_server.xml`
+- `src/conversations/res/layout/activity_magic_create.xml`
+- `src/conversations/java/eu/siacs/conversations/ui/MagicCreateActivity.java`
+- `src/main/res/layout/activity_edit_account.xml`
+- `src/conversations/res/values-pt-rBR/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Aplicado o fundo de superfície Material 3 do tema Ekxn às telas de boas-vindas, escolha de provedor, criação de conta e formulário de conta.
+- Reformulada a seleção de provedor com hierarquia mais clara, logotipo menor, texto explicativo conciso e duas ações de largura integral.
+- Reformulada a criação de conta com espaçamento mais amplo, campos e prévia do endereço XMPP preservados e ação principal de largura integral.
+- Removido o título da barra superior na tela de criação para evitar repetição; o título principal permanece no conteúdo e continua podendo mudar para convite de servidor.
+- Polido o formulário de conta existente com superfície arredondada, contorno sutil e barra inferior alinhada ao tema.
+- Mantidos os IDs de views, listeners, validação de nome de usuário, criação de conta, seleção de provedor, navegação e fluxo de autenticação.
+- Nenhuma lógica de criptografia, armazenamento de chaves ou protocolo foi alterada.
+
+## Validação da reformulação visual
+
+- Alterações enviadas para a branch `security/encrypted-local-database`.
+- Compilação e teste visual no dispositivo: **pendentes**.
