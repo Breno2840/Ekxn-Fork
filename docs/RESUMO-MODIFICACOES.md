@@ -31,3 +31,16 @@ Branch: `security/encrypted-local-database`
 
 - Alterações enviadas para a branch indicada.
 - Build e teste no dispositivo desta etapa: **pendentes**.
+
+## Identificador próprio do aplicativo
+
+**Arquivo:** `build.gradle`
+
+- Alterado o `applicationId` da variante Conversations para `com.breno2840.ekxnfork`, diferenciando a instalação do Ekxn-Fork do Conversations original.
+- Mantido o `namespace` `eu.siacs.conversations` para preservar os pacotes Java/Kotlin, referências `R` e componentes internos sem uma migração ampla e arriscada.
+- A variante Quicksy mantém seu identificador próprio, definido separadamente no flavor correspondente.
+
+## Validação do identificador
+
+- Alteração registrada na branch indicada.
+- Build de todas as variantes e instalação lado a lado com o original: **pendentes**.
