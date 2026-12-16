@@ -11,16 +11,11 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
-import com.canhub.cropper.CropImageContract;
-import com.canhub.cropper.CropImageContractOptions;
-import com.canhub.cropper.CropImageOptions;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
@@ -44,9 +39,6 @@ import im.conversations.android.xmpp.NodeConfiguration;
 public class PublishProfilePictureActivity extends XmppActivity
         implements XmppConnectionService.OnAccountUpdate, OnAvatarPublication {
 
-    public static final String EXTRA_PICK_AVATAR = "pick_avatar_immediately";
-    private boolean imagePickerRequested;
-
     private ActivityPublishProfilePictureBinding binding;
     private Uri avatarUri;
     private NodeConfiguration.AccessModel accessModel;
@@ -65,22 +57,6 @@ public class PublishProfilePictureActivity extends XmppActivity
                     return true;
                 }
             };
-
-    private final ActivityResultLauncher<String> imagePicker =
-            registerForActivityResult(
-                    new ActivityResultContracts.GetContent(),
-                    uri -> {
-                        if (uri != null) pickAvatar(uri);
-                    });
-
-    final ActivityResultLauncher<CropImageContractOptions> cropImage =
-            registerForActivityResult(
-                    new CropImageContract(),
-                    cropResult -> {
-                        if (cropResult.isSuccessful()) {
-                            onAvatarPicked(cropResult.getUriContent());
-                        }
-                    });
 
     @Override
     public void onCreate(final Bundle savedInstanceState) {
@@ -120,8 +96,6 @@ public class PublishProfilePictureActivity extends XmppActivity
                     finish();
                 });
 
-        this.binding.accountImage.setOnClickListener(v -> openImagePicker());
-        
         this.defaultUri = PhoneHelper.getProfilePictureUri(getApplicationContext());
         
         if (savedInstanceState != null) {
@@ -228,33 +202,6 @@ public class PublishProfilePictureActivity extends XmppActivity
         super.onSaveInstanceState(outState);
     }
 
-    private void openImagePicker() {
-        imagePicker.launch("image/*");
-    }
-
-    public void pickAvatar(final Uri image) {
-        this.cropImage.launch(new CropImageContractOptions(image, getCropImageOptions()));
-    }
-
-    public static CropImageOptions getCropImageOptions() {
-        final CropImageOptions cropImageOptions = new CropImageOptions();
-        cropImageOptions.aspectRatioX = 1;
-        cropImageOptions.aspectRatioY = 1;
-        cropImageOptions.fixAspectRatio = true;
-        cropImageOptions.outputCompressFormat = Bitmap.CompressFormat.PNG;
-        cropImageOptions.imageSourceIncludeCamera = false;
-        cropImageOptions.minCropResultHeight = Config.AVATAR_THUMBNAIL_SIZE;
-        cropImageOptions.minCropResultWidth = Config.AVATAR_THUMBNAIL_SIZE;
-        return cropImageOptions;
-    }
-
-    private void onAvatarPicked(final Uri uri) {
-        this.avatarUri = uri;
-        if (xmppConnectionServiceBound) {
-            loadImageIntoPreview(uri);
-        }
-    }
-
     @Override
     protected void onBackendConnected() {
         final Account account = extractAccount(getIntent());
@@ -262,10 +209,6 @@ public class PublishProfilePictureActivity extends XmppActivity
         if (account != null) {
             loadCurrentAccessModel(account);
             reloadAvatar(account);
-            if (getIntent().getBooleanExtra(EXTRA_PICK_AVATAR, false) && !imagePickerRequested) {
-                imagePickerRequested = true;
-                openImagePicker();
-            }
         }
     }
 
@@ -317,16 +260,6 @@ public class PublishProfilePictureActivity extends XmppActivity
         final Intent intent = getIntent();
         if (intent == null) return;
         this.mInitialAccountSetup = intent.getBooleanExtra("setup", false);
-
-        final Uri data = intent.getData();
-        final String account = intent.getStringExtra(EXTRA_ACCOUNT);
-        if (Intent.ACTION_ATTACH_DATA.equals(intent.getAction()) && data != null && account != null) {
-            pickAvatar(data);
-            final Intent replacement = new Intent(Intent.ACTION_MAIN);
-            replacement.putExtra(EXTRA_ACCOUNT, account);
-            setIntent(replacement);
-            return;
-        }
 
         if (this.mInitialAccountSetup) this.binding.cancelButton.setText(R.string.skip);
         configureActionBar(getSupportActionBar(), !this.mInitialAccountSetup);
