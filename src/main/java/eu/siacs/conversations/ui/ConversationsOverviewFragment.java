@@ -443,7 +443,26 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 (view) -> StartConversationActivity.launch(getActivity()));
 
         this.binding.accountAvatar.setOnClickListener(
-                view -> AccountUtils.launchManageAccounts(requireXmppActivity()));
+                view -> {
+                    final var service = requireXmppActivity().xmppConnectionService;
+                    if (service == null) {
+                        return;
+                    }
+                    final var account =
+                            Iterables.tryFind(
+                                            service.getAccounts(),
+                                            a -> a != null && a.isEnabled())
+                                    .orNull();
+                    if (account == null) {
+                        return;
+                    }
+                    final var intent =
+                            new Intent(requireContext(), PublishProfilePictureActivity.class);
+                    intent.putExtra(
+                            XmppActivity.EXTRA_ACCOUNT,
+                            account.getJid().asBareJid().toString());
+                    startActivity(intent);
+                });
 
         this.conversationsAdapter =
                 new ConversationAdapter(requireXmppActivity(), this.conversations);
