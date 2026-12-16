@@ -116,3 +116,11 @@ Branch: `security/encrypted-local-database`
 
 - Alterações enviadas para a branch `security/encrypted-local-database`.
 - Compilação e teste visual no dispositivo: **pendentes**.
+
+## Ajuste do título ao adicionar uma conta existente
+
+**Arquivo:** `src/main/res/values-pt-rBR/strings.xml`
+
+- Encurtado o título de **“Adicionar uma conta existente”** para **“Adicionar conta”**, evitando que o texto ultrapasse a largura da barra superior em telas estreitas.
+- Alteração somente textual; o fluxo de inclusão e autenticação de contas permanece intacto.
+- Nenhuma alteração foi feita na criptografia.
