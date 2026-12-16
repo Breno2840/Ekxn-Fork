@@ -125,7 +125,7 @@ android {
         minSdkVersion 23
         versionCode 42177
         versionName "2.20.0"
-        applicationId "eu.siacs.conversations"
+        applicationId "com.breno2840.ekxnfork"
         resValue "string", "applicationId", applicationId
         def appName = "Ekxn"
         resValue "string", "app_name", appName
