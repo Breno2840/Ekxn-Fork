@@ -5,6 +5,7 @@
     <string name="pick_a_server">Selecione o seu provedor XMPP</string>
     <string name="use_conversations.im">Usar o conversations.im</string>
     <string name="create_new_account">Criar uma nova conta</string>
+    <string name="i_already_have_an_account">Já tenho uma conta</string>
     <string name="do_you_have_an_account">Converse com pessoas de diferentes lugares usando uma rede aberta e independente. Você pode criar uma nova conta ou utilizar uma conta existente de outro aplicativo compatível.</string>
     <string name="server_select_text">XMPP é uma rede de mensagens instantâneas independente de provedor. Você pode usar este aplicativo com qualquer servidor XMPP de sua escolha.
 \nNo entanto, para sua comodidade, facilitamos criar uma conta em conversas.im; um provedor especificamente adequado para uso com Conversations.</string>
