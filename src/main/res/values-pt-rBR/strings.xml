@@ -824,7 +824,7 @@
     <string name="search_channels">Pesquisar canais</string>
     <string name="channel_discovery_opt_in_title">Possível violação de privacidade!</string>
     <string name="i_already_have_an_account">Eu já tenho uma conta</string>
-    <string name="add_existing_account">Adicionar uma conta existente</string>
+    <string name="add_existing_account">Adicionar conta</string>
     <string name="register_new_account">Cadastrar uma nova conta</string>
     <string name="this_looks_like_a_domain">Isto se parece com um endereço de domínio</string>
     <string name="add_anway">Adicionar mesmo assim</string>
