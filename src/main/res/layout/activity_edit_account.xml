@@ -18,7 +18,13 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="?attr/actionBarSize" />
+                android:background="?attr/colorSurface"
+                android:elevation="0dp"
+                android:minHeight="72dp"
+                app:contentInsetStartWithNavigation="16dp"
+                app:titleTextAppearance="?attr/textAppearanceTitleLarge"
+                app:titleTextColor="?attr/colorOnSurface"
+                app:navigationIconTint="?attr/colorOnSurface" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
