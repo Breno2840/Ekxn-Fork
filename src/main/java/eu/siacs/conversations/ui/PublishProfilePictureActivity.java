@@ -16,6 +16,7 @@ import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
+import com.canhub.cropper.CropImageOptions;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
@@ -202,6 +203,18 @@ public class PublishProfilePictureActivity extends XmppActivity
         super.onSaveInstanceState(outState);
     }
 
+    public static CropImageOptions getCropImageOptions() {
+        final CropImageOptions cropImageOptions = new CropImageOptions();
+        cropImageOptions.aspectRatioX = 1;
+        cropImageOptions.aspectRatioY = 1;
+        cropImageOptions.fixAspectRatio = true;
+        cropImageOptions.outputCompressFormat = Bitmap.CompressFormat.PNG;
+        cropImageOptions.imageSourceIncludeCamera = false;
+        cropImageOptions.minCropResultHeight = Config.AVATAR_THUMBNAIL_SIZE;
+        cropImageOptions.minCropResultWidth = Config.AVATAR_THUMBNAIL_SIZE;
+        return cropImageOptions;
+    }
+
     @Override
     protected void onBackendConnected() {
         final Account account = extractAccount(getIntent());
@@ -219,14 +232,15 @@ public class PublishProfilePictureActivity extends XmppActivity
             @Override
             public void onSuccess(final NodeConfiguration.AccessModel result) {
                 accessModel = result;
-                binding.contactOnly.setChecked(result == NodeConfiguration.AccessModel.PRESENCE);
+                // Privacy-first default: avatar visibility is limited to contacts.
+                binding.contactOnly.setChecked(true);
                 binding.contactOnly.jumpDrawablesToCurrentState();
                 binding.contactOnly.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void onFailure(@NonNull Throwable t) {
-                binding.contactOnly.setChecked(false);
+                binding.contactOnly.setChecked(true);
                 binding.contactOnly.setVisibility(View.VISIBLE);
             }
         }, ContextCompat.getMainExecutor(getApplication()));
