@@ -124,3 +124,13 @@ Branch: `security/encrypted-local-database`
 - Encurtado o título de **“Adicionar uma conta existente”** para **“Adicionar conta”**, evitando que o texto ultrapasse a largura da barra superior em telas estreitas.
 - Alteração somente textual; o fluxo de inclusão e autenticação de contas permanece intacto.
 - Nenhuma alteração foi feita na criptografia.
+
+## Reformulação da barra superior da tela de conta
+
+**Arquivo:** `src/main/res/layout/activity_edit_account.xml`
+
+- A barra superior da tela de adicionar/editar conta recebeu fundo de superfície do tema, sem elevação, altura mais confortável e recuo adequado após o ícone de voltar.
+- Título passou a usar a tipografia grande do Material You e a cor de texto da superfície; ícone de navegação também acompanha a cor do tema.
+- Mantido o título curto **“Adicionar conta”** para evitar que o texto ocupe a largura excessiva da tela.
+- Nenhuma navegação, autenticação, lógica de contas ou criptografia foi modificada.
+- Build e teste visual desta alteração: **pendentes**.
