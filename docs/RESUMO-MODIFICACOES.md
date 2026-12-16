@@ -6,19 +6,28 @@ Branch: `security/encrypted-local-database`
 
 **Arquivo:** `src/main/java/eu/siacs/conversations/ui/ConversationsOverviewFragment.java`
 
-- O toque no avatar da tela principal deixou de abrir **Gerenciar contas**.
-- Agora seleciona a primeira conta habilitada, seguindo a mesma regra usada para exibir o avatar na tela principal.
-- Abre diretamente `PublishProfilePictureActivity`, passando o JID da conta selecionada.
-- A geração de avatar continua sendo feita dentro do próprio aplicativo pelo fluxo já existente.
+- O toque no avatar da tela principal abre diretamente `PublishProfilePictureActivity`.
+- A primeira conta habilitada é selecionada, seguindo a mesma regra usada para exibir o avatar.
+- A geração de avatar continua sendo feita dentro do próprio aplicativo pelo fluxo existente.
+
+## Simplificação do menu principal
+
+**Arquivos:**
+- `src/main/res/menu/fragment_global.xml`
+- `src/main/java/eu/siacs/conversations/ui/ConversationsOverviewFragment.java`
+
+- Removidas do menu dos três pontinhos as entradas de gerenciamento de contas/conta.
+- Mantida somente a opção **Configurações**.
+- O gerenciamento de contas continua disponível dentro de Configurações.
 
 ## O que não foi alterado
 
 - Criptografia e banco de dados criptografado.
-- Gerenciamento de contas.
+- Funcionalidade de gerenciamento de contas e seus fluxos internos.
 - Implementação de geração e publicação de avatar.
 - Nenhum seletor de galeria ou arquivos foi adicionado.
 
 ## Validação
 
-- Alteração enviada para a branch indicada.
-- Build e teste no dispositivo: **pendentes**.
+- Alterações enviadas para a branch indicada.
+- Build e teste no dispositivo desta etapa: **pendentes**.
