@@ -874,7 +874,14 @@ public class EditAccountActivity extends OmemoActivity
                     if (mForceRegister) {
                         setTitle(R.string.register_new_account);
                     } else {
-                        setTitle(R.string.add_existing_account);
+                        // Existing-account entry uses a clean, titleless screen.
+                        setTitle(null);
+                        final ActionBar actionBar = getSupportActionBar();
+                        if (actionBar != null) {
+                            actionBar.setDisplayShowTitleEnabled(false);
+                            actionBar.setDisplayHomeAsUpEnabled(false);
+                        }
+                        binding.toolbar.setNavigationIcon(null);
                     }
                 } else {
                     setTitle(R.string.action_add_account);
