@@ -108,7 +108,7 @@ Branch: `security/encrypted-local-database`
 - Reformulada a seleção de provedor com hierarquia mais clara, logotipo menor, texto explicativo conciso e duas ações de largura integral.
 - Reformulada a criação de conta com espaçamento mais amplo, campos e prévia do endereço XMPP preservados e ação principal de largura integral.
 - Removido o título da barra superior na tela de criação para evitar repetição; o título principal permanece no conteúdo e continua podendo mudar para convite de servidor.
-- Polido o formulário de conta existente com superfície arredondada, contorno sutil e barra inferior alinhada ao tema.
+- Polido o formulário de conta existente com superfície arredondada, contorno sutil, campos de entrada com cantos mais suaves e barra inferior alinhada ao tema.
 - Mantidos os IDs de views, listeners, validação de nome de usuário, criação de conta, seleção de provedor, navegação e fluxo de autenticação.
 - Nenhuma lógica de criptografia, armazenamento de chaves ou protocolo foi alterada.
 
