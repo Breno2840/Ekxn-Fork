@@ -144,3 +144,13 @@ Branch: `security/encrypted-local-database`
 - A tela de cadastro de nova conta e a tela de detalhes de contas existentes mantêm seus títulos e navegação próprios.
 - Nenhuma lógica de autenticação, contas ou criptografia foi alterada.
 - Build e teste no dispositivo: **pendentes**.
+
+## Tela de criação de conta sem barra de título
+
+**Arquivo:** `src/conversations/java/eu/siacs/conversations/ui/MagicCreateActivity.java`
+
+- Aplicado à tela **Criar conta** o mesmo padrão da tela **Já tenho uma conta**: sem título na barra superior e sem seta de navegação.
+- O retorno continua disponível pelo botão ou gesto Voltar do Android.
+- Mantido o título principal exibido no conteúdo da tela, incluindo o texto específico de convites de servidor.
+- Nenhuma lógica de criação de conta, autenticação ou criptografia foi alterada.
+- Build e teste visual no dispositivo: **pendentes**.
