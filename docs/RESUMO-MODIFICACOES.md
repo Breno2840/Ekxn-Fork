@@ -220,3 +220,23 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e teste visual no dispositivo: **pendentes**.
+
+
+## Novo ícone adaptativo do aplicativo
+
+**Arquivos:**
+- `src/main/res/mipmap-anydpi-v26/new_launcher.xml`
+- `src/main/res/mipmap-anydpi-v26/new_launcher_round.xml`
+- `src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/new_launcher_background.png`
+- `src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/new_launcher_foreground.png`
+
+- Integradas as camadas de fundo e primeiro plano preparadas em `artwork/app-icon/adaptive-icon/res`, usando o nome de recurso `new_launcher` já apontado pelo manifesto.
+- Os XMLs adaptativos agora referenciam `@mipmap/new_launcher_background` e `@mipmap/new_launcher_foreground`; o recurso monocromático original foi preservado.
+- Incluídas as cinco densidades Android disponíveis no pacote de arte.
+- Manifestos, identificadores do aplicativo, ícones legados das variantes e criptografia não foram alterados nesta etapa.
+- Em Android 8.0 ou superior, o launcher usa as novas camadas adaptativas. Ícones legados para versões anteriores ainda precisam de uma imagem composta própria.
+
+## Validação do novo ícone
+
+- Integração registrada na branch `security/encrypted-local-database`.
+- Build, instalação e conferência visual no launcher: **pendentes**.
