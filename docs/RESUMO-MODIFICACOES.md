@@ -154,3 +154,13 @@ Branch: `security/encrypted-local-database`
 - Mantido o título principal exibido no conteúdo da tela, incluindo o texto específico de convites de servidor.
 - Nenhuma lógica de criação de conta, autenticação ou criptografia foi alterada.
 - Build e teste visual no dispositivo: **pendentes**.
+
+## Tela de escolha de provedor sem barra de título
+
+**Arquivo:** `src/conversations/java/eu/siacs/conversations/ui/PickServerActivity.java`
+
+- Removidos o título redundante e a seta de navegação da barra superior da tela de escolha de provedor; a descrição e as opções no conteúdo já identificam a etapa.
+- Mantido o retorno pelo botão/gesto Voltar do Android, preservando o comportamento existente de retorno à tela de boas-vindas.
+- Mantidos os botões de provedor, seus listeners e todo o fluxo de criação de conta.
+- Nenhuma lógica de autenticação, contas ou criptografia foi alterada.
+- Build e teste visual no dispositivo: **pendentes**.
