@@ -164,3 +164,23 @@ Branch: `security/encrypted-local-database`
 - Mantidos os botões de provedor, seus listeners e todo o fluxo de criação de conta.
 - Nenhuma lógica de autenticação, contas ou criptografia foi alterada.
 - Build e teste visual no dispositivo: **pendentes**.
+
+ 
+## Identidade visual da tela “Já tenho uma conta”
+
+**Arquivos:**
+- `src/main/res/layout/activity_edit_account.xml`
+- `src/main/java/eu/siacs/conversations/ui/EditAccountActivity.java`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Adicionado um cabeçalho visual com ícone, título e descrição acima dos campos de conta e senha.
+- O cabeçalho é exibido somente no fluxo **Já tenho uma conta**, sem interferir na criação de conta nem na edição de contas existentes.
+- Mantidos os campos, validações, botões, autenticação e navegação existentes.
+- Mantida a barra superior sem título e sem seta; o retorno pelo botão/gesto Voltar do Android continua disponível.
+- Nenhuma lógica de criptografia, chaves ou armazenamento foi alterada.
+
+## Validação do cabeçalho de conta existente
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e teste visual no dispositivo: **pendentes**.
