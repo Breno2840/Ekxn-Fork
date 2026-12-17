@@ -1196,4 +1196,6 @@
     <string name="select_all">Selecionar tudo</string>
     <string name="existing_account_title">Use sua conta existente</string>
     <string name="existing_account_description">Informe seu endereço de conta e sua senha para entrar e continuar suas conversas.</string>
+    <string name="provider_registration_title">Criar conta em outro provedor</string>
+    <string name="provider_registration_description">Escolha um provedor XMPP e informe o endereço e a senha que deseja usar. Você poderá conversar com pessoas de outros servidores compatíveis.</string>
 </resources>
