@@ -53,7 +53,14 @@ public class PickServerActivity extends XmppActivity {
                 DataBindingUtil.setContentView(this, R.layout.activity_pick_server);
         Activities.setStatusAndNavigationBarColors(this, binding.getRoot());
         setSupportActionBar(binding.toolbar);
-        configureActionBar(getSupportActionBar());
+        configureActionBar(getSupportActionBar(), false);
+        setTitle(null);
+        final androidx.appcompat.app.ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowTitleEnabled(false);
+            actionBar.setDisplayHomeAsUpEnabled(false);
+        }
+        binding.toolbar.setNavigationIcon(null);
         binding.useCim.setOnClickListener(
                 v -> {
                     final Intent intent = new Intent(this, MagicCreateActivity.class);
