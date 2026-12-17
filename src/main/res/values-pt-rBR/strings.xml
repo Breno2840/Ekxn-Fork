@@ -1194,4 +1194,6 @@
     <string name="filter_media">Filtrar mídia</string>
     <string name="apply_filter">Aplicar</string>
     <string name="select_all">Selecionar tudo</string>
+    <string name="existing_account_title">Use sua conta existente</string>
+    <string name="existing_account_description">Informe seu endereço de conta e sua senha para entrar e continuar suas conversas.</string>
 </resources>
