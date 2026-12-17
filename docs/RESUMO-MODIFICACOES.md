@@ -184,3 +184,20 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e teste visual no dispositivo: **pendentes**.
+
+ 
+## Cabeçalho da tela de escolha de provedor
+
+**Arquivo:** `src/conversations/res/layout/activity_pick_server.xml`
+
+- Mantida a barra superior sem título e sem seta de navegação.
+- Substituído o logotipo grande por um ícone de compartilhamento/rede, com cor primária do tema.
+- Reorganizado o cabeçalho com ícone, título **“Escolha onde criar sua conta”** e descrição explicativa centralizados, seguindo o padrão visual da tela de conta existente.
+- Mantidos os botões de escolha do conversations.im e de outro provedor, seus IDs e listeners.
+- O botão/gesto Voltar do Android continua preservando o retorno à tela de boas-vindas.
+- Nenhuma lógica de criação de conta, autenticação ou criptografia foi alterada.
+
+## Validação do cabeçalho de escolha de provedor
+
+- Alteração registrada na branch `security/encrypted-local-database`.
+- Build e teste visual no dispositivo: **pendentes**.
