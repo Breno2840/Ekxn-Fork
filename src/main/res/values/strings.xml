@@ -1196,4 +1196,6 @@
     <string name="attachment_choice_contact">Contact</string>
     <string name="note_to_self">Note to self</string>
     <string name="invalid_contact">Could not parse contact</string>
+    <string name="existing_account_title">Use sua conta existente</string>
+    <string name="existing_account_description">Informe seu endereço de conta e sua senha para entrar e continuar suas conversas.</string>
 </resources>
