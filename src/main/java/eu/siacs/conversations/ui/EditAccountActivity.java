@@ -870,18 +870,21 @@ public class EditAccountActivity extends OmemoActivity
                 this.binding.avater.setVisibility(View.GONE);
                 configureActionBar(
                         getSupportActionBar(), !(init && Config.MAGIC_CREATE_DOMAIN == null));
+                binding.existingAccountIntro.setVisibility(View.GONE);
+                binding.providerRegistrationIntro.setVisibility(View.GONE);
                 if (mForceRegister != null) {
+                    // Both account-entry flows use a titleless toolbar. The content
+                    // header identifies whether the user is signing in or registering.
+                    setTitle(null);
+                    final ActionBar actionBar = getSupportActionBar();
+                    if (actionBar != null) {
+                        actionBar.setDisplayShowTitleEnabled(false);
+                        actionBar.setDisplayHomeAsUpEnabled(false);
+                    }
+                    binding.toolbar.setNavigationIcon(null);
                     if (mForceRegister) {
-                        setTitle(R.string.register_new_account);
+                        binding.providerRegistrationIntro.setVisibility(View.VISIBLE);
                     } else {
-                        // Existing-account entry uses a clean, titleless screen.
-                        setTitle(null);
-                        final ActionBar actionBar = getSupportActionBar();
-                        if (actionBar != null) {
-                            actionBar.setDisplayShowTitleEnabled(false);
-                            actionBar.setDisplayHomeAsUpEnabled(false);
-                        }
-                        binding.toolbar.setNavigationIcon(null);
                         binding.existingAccountIntro.setVisibility(View.VISIBLE);
                     }
                 } else {
