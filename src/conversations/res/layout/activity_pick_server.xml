@@ -37,19 +37,20 @@
                 android:paddingBottom="28dp">
 
                 <ImageView
-                    android:layout_width="104dp"
-                    android:layout_height="104dp"
-                    android:layout_marginBottom="24dp"
-                    android:contentDescription="@string/app_name"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/main_logo" />
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginBottom="20dp"
+                    android:contentDescription="@string/pick_a_server"
+                    android:src="@android:drawable/ic_menu_share"
+                    android:tint="?attr/colorPrimary" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="@string/pick_a_server"
-                    android:textAppearance="?textAppearanceHeadlineSmall" />
+                    android:textAppearance="?textAppearanceHeadlineSmall"
+                    android:textColor="?attr/colorOnSurface" />
 
                 <TextView
                     android:layout_width="match_parent"
