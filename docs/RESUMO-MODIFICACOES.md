@@ -201,3 +201,22 @@ Branch: `security/encrypted-local-database`
 
 - Alteração registrada na branch `security/encrypted-local-database`.
 - Build e teste visual no dispositivo: **pendentes**.
+
+## Cabeçalho da tela de cadastro em outro provedor
+
+**Arquivos:**
+- `src/main/java/eu/siacs/conversations/ui/EditAccountActivity.java`
+- `src/main/res/layout/activity_edit_account.xml`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- A tela aberta pela opção **Outro provedor** agora apresenta um cabeçalho próprio com ícone, título e descrição, seguindo o padrão das outras etapas iniciais.
+- Removidos o título e a seta da toolbar nesse fluxo; o retorno continua disponível pelos controles de navegação do Android e pela lógica de retorno já existente.
+- O cabeçalho **Use sua conta existente** continua exclusivo do fluxo de login com conta existente. Os dois cabeçalhos são exibidos de forma mutuamente exclusiva.
+- Mantidos os campos, botões, validações, registro, autenticação e navegação de contas.
+- Nenhuma lógica de criptografia, chaves, banco de dados ou protocolo foi alterada.
+
+## Validação do cadastro em outro provedor
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e teste visual no dispositivo: **pendentes**.
