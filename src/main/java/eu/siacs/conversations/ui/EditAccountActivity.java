@@ -882,6 +882,7 @@ public class EditAccountActivity extends OmemoActivity
                             actionBar.setDisplayHomeAsUpEnabled(false);
                         }
                         binding.toolbar.setNavigationIcon(null);
+                        binding.existingAccountIntro.setVisibility(View.VISIBLE);
                     }
                 } else {
                     setTitle(R.string.action_add_account);
