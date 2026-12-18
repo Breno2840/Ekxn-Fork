@@ -396,3 +396,9 @@ Branch: `security/encrypted-local-database`
 - O título já utilizava `action_accounts`, que estava traduzido; agora o resumo também aparece em português.
 - Não houve alteração no fluxo nem no gerenciamento das contas.
 - Build e conferência visual pendentes.
+
+### Ajuste dos ícones de conexão na barra de status
+- Removido o traço em zigue-zague que ficava abaixo do elo e deixava o ícone visualmente separado em tamanho reduzido.
+- Mantido o elo como símbolo principal; o ícone de desconexão continua com a barra diagonal.
+- Nenhuma alteração na lógica de conexão ou nas notificações.
+- Build e conferência visual pendentes.
