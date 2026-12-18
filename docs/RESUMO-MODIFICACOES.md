@@ -328,3 +328,23 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e conferência visual no dispositivo: **pendentes**.
+
+
+## Organização visual da tela de anexos
+
+**Arquivos:**
+- `src/main/res/xml/preferences_attachments.xml`
+- `src/main/java/eu/siacs/conversations/ui/fragment/settings/AttachmentsSettingsFragment.java`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Agrupada a opção **Salvar na galeria** em uma seção própria chamada **Armazenamento**.
+- As seções **Recebimento** e **Envio** agora apresentam descrições curtas para explicar o objetivo de cada grupo.
+- O resumo do limite de download automático passa a indicar explicitamente **“Até …”**, mantendo **“Nunca”** quando a função está desativada.
+- Mantidos os controles, chaves de preferências, valores em bytes, escolhas de compressão e comportamento de transferência.
+- Nenhuma lógica de criptografia, banco de dados, autenticação ou protocolo foi alterada.
+
+## Validação da organização da tela de anexos
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e conferência visual no dispositivo: **pendentes**.
