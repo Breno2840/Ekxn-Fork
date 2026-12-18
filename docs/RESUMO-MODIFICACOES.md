@@ -281,3 +281,16 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e teste visual no dispositivo: **pendentes**.
+
+
+## Fixar a notificação persistente de conexão
+
+- Em `NotificationService.createForegroundNotification()`, adicionada a chamada `setOngoing(true)` ao construtor da notificação do serviço em primeiro plano.
+- A notificação passa a ser marcada explicitamente como contínua/não descartável pelo gesto comum de deslizar, conforme as regras da versão do Android.
+- Preservados o texto **“Mantendo você conectado”**, o ícone dinâmico, as ações existentes e o serviço de conexão em segundo plano.
+- Nenhuma lógica de conexão XMPP, autenticação, criptografia ou banco de dados foi alterada.
+
+## Validação da correção da notificação fixa
+
+- Código e documentação atualizados na branch `security/encrypted-local-database`.
+- Build, instalação e teste de deslizar a notificação no dispositivo: **pendentes**.
