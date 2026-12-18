@@ -971,9 +971,14 @@
     <string name="call_integration_not_available">A integração de chamada não está disponível!</string>
     <string name="start_chat">Iniciar conversa</string>
     <string name="no_certificate_selected">Nenhum certificado de cliente selecionado!</string>
+    <string name="pref_category_storage">Armazenamento</string>
+    <string name="pref_category_storage_summary">Escolha onde as mídias recebidas serão armazenadas.</string>
+    <string name="pref_category_receiving_summary">Defina o tamanho máximo dos arquivos que serão baixados automaticamente.</string>
+    <string name="pref_category_sending_summary">Configure como imagens, vídeos e gravações serão enviados.</string>
     <string name="pref_category_sending">Envio</string>
     <string name="pref_category_receiving">Recebimento</string>
     <string name="pref_automatic_download">Baixar automaticamente</string>
+    <string name="file_size_up_to">Até %1$s</string>
     <string name="appearance">Aparência</string>
     <string name="pref_category_server_connection">Conexão com o servidor</string>
     <string name="pref_category_operating_system">Sistema operacional</string>
