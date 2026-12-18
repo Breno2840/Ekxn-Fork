@@ -27,12 +27,4 @@
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:pathData="M7.5,9 H12" />
-
-    <!-- Pulso de rede -->
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M10,18 H14 L15.5,15.5 L18,21 L19.5,18 H22" />
 </vector>
