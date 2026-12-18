@@ -1204,4 +1204,15 @@
     <string name="provider_registration_title">Criar conta em outro provedor</string>
     <string name="provider_registration_description">Escolha um provedor XMPP e informe o endereço e a senha que deseja usar. Você poderá conversar com pessoas de outros servidores compatíveis.</string>
     <string name="foreground_service_notification_text">Mantendo você conectado</string>
+    <string name="pref_updates">Atualizações</string>
+    <string name="pref_updates_summary">Confira novas versões do Ekxn e mantenha o aplicativo atualizado.</string>
+    <string name="updates_screen_title">Atualizações do Ekxn</string>
+    <string name="updates_coming_soon">Em preparação</string>
+    <string name="updates_coming_soon_summary">As atualizações pelo próprio aplicativo estão em preparação. Por enquanto, as novas versões continuam disponíveis no repositório do projeto.</string>
+    <string name="updates_auto_check">Verificação automática</string>
+    <string name="updates_auto_check_summary">Procurar novas versões periodicamente.</string>
+    <string name="updates_background_download">Download em segundo plano</string>
+    <string name="updates_background_download_summary">Baixar atualizações sem interromper o uso do aplicativo.</string>
+    <string name="updates_check_now">Verificar agora</string>
+    <string name="updates_not_available_yet">Disponível em uma atualização futura.</string>
 </resources>
