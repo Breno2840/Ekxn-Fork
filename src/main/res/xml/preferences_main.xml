@@ -49,6 +49,11 @@
         android:title="@string/backup_and_restore"
         app:fragment="eu.siacs.conversations.ui.fragment.settings.BackupSettingsFragment" />
     <Preference
+        android:icon="@drawable/ic_download_24dp"
+        app:fragment="eu.siacs.conversations.ui.fragment.settings.UpdatesSettingsFragment"
+        app:summary="@string/pref_updates_summary"
+        app:title="@string/pref_updates" />
+    <Preference
         android:icon="@drawable/ic_cloud_sync_24dp"
         android:key="up"
         app:fragment="eu.siacs.conversations.ui.fragment.settings.UpSettingsFragment"
