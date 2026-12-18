@@ -348,3 +348,25 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e conferência visual no dispositivo: **pendentes**.
+
+
+## Preparação da tela de atualizações
+
+**Arquivos:**
+- `src/main/res/xml/preferences_main.xml`
+- `src/main/res/xml/preferences_updates.xml`
+- `src/main/java/eu/siacs/conversations/ui/fragment/settings/UpdatesSettingsFragment.java`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Adicionada a opção **Atualizações** à tela principal de Configurações, com ícone próprio e descrição.
+- Criada uma tela dedicada com o aviso **Em preparação** e as opções planejadas de verificação automática, download em segundo plano e verificação manual.
+- Os controles aparecem desativados e sem ações associadas para deixar claro que o atualizador ainda não está funcional.
+- Incluídas as traduções em inglês e português do Brasil.
+- Nenhuma consulta ao GitHub, download de APK, instalação ou tarefa em segundo plano foi implementada nesta etapa.
+- Nenhuma lógica de conexão, contas, criptografia ou banco de dados foi alterada.
+
+## Validação da tela de atualizações
+
+- Estrutura visual e navegação adicionadas à branch `security/encrypted-local-database`.
+- Compilação e conferência visual no dispositivo: **pendentes**.
