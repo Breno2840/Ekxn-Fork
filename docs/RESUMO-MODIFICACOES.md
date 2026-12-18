@@ -410,3 +410,11 @@ Branch: `security/encrypted-local-database`
 - O ícone desconectado mantém a diagonal sobre o mesmo desenho.
 - Mantida a seleção dos recursos e toda a lógica de notificação/conexão.
 - Build e conferência visual na barra de status: pendentes.
+
+
+### Substituição pelos ícones revisados na branch principal
+- Copiados os arquivos `ic_link_24dp.xml` e `ic_link_off_24dp.xml` da raiz da branch `main` para `src/main/res/drawable/` nesta branch.
+- O desenho revisado usa os nós circulares e suas conexões; a versão desconectada preserva o mesmo símbolo com a diagonal segmentada.
+- Substituída a tentativa anterior de integrar um raio ao elo. Os recursos continuam com os mesmos nomes usados pelo serviço de notificações.
+- Nenhuma lógica de conexão, notificação ou criptografia foi modificada.
+- Build e conferência visual na barra de status: pendentes.
