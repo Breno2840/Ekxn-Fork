@@ -370,3 +370,23 @@ Branch: `security/encrypted-local-database`
 
 - Estrutura visual e navegação adicionadas à branch `security/encrypted-local-database`.
 - Compilação e conferência visual no dispositivo: **pendentes**.
+
+
+## Atualização dos ícones de estado da conexão
+
+**Arquivos de origem:** `artwork/app-icon/ic_link_24dp.xml` e `artwork/app-icon/ic_link_off_24dp.xml` (branch `main`).
+
+**Arquivos atualizados:**
+- `src/main/res/drawable/ic_link_24dp.xml`
+- `src/main/res/drawable/ic_link_off_24dp.xml`
+
+- Copiados para os recursos do aplicativo os novos vetores preparados na pasta `artwork/app-icon`.
+- O ícone conectado combina o elo de ligação com um pulso de atividade; o ícone desconectado usa o mesmo desenho com uma barra diagonal.
+- Mantidos os nomes dos recursos já utilizados por `NotificationService`, portanto a seleção dinâmica entre conectado e desconectado permanece inalterada.
+- Os vetores usam traços brancos e transparência no restante, adequados ao uso como pequenos ícones monocromáticos de notificação na barra de status.
+- Nenhuma lógica de conexão, notificação, criptografia ou banco de dados foi modificada.
+
+## Validação dos novos ícones de conexão
+
+- Recursos copiados da branch `main` para `security/encrypted-local-database`.
+- Compilação e conferência visual na barra de status: **pendentes**.
