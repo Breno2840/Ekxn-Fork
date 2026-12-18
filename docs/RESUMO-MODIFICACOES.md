@@ -390,3 +390,9 @@ Branch: `security/encrypted-local-database`
 
 - Recursos copiados da branch `main` para `security/encrypted-local-database`.
 - Compilação e conferência visual na barra de status: **pendentes**.
+
+### Tradução da opção Gerenciar contas
+- Adicionada a tradução pt-BR de `manage_accounts_settings_summary` em `src/main/res/values-pt-rBR/strings.xml`.
+- O título já utilizava `action_accounts`, que estava traduzido; agora o resumo também aparece em português.
+- Não houve alteração no fluxo nem no gerenciamento das contas.
+- Build e conferência visual pendentes.
