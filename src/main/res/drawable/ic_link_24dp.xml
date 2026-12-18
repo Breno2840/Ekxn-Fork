@@ -5,7 +5,7 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Capsula: metade esquerda -->
+    <!-- Elo de conexão -->
     <path
         android:strokeColor="#FFFFFF"
         android:strokeWidth="2"
@@ -13,7 +13,6 @@
         android:strokeLineJoin="round"
         android:pathData="M10,5 H7 A4,4 0 0 0 3,9 A4,4 0 0 0 7,13 H10" />
 
-    <!-- Capsula: metade direita -->
     <path
         android:strokeColor="#FFFFFF"
         android:strokeWidth="2"
@@ -21,10 +20,14 @@
         android:strokeLineJoin="round"
         android:pathData="M14,5 H17 A4,4 0 0 1 21,9 V10" />
 
-    <!-- Barra interna -->
     <path
         android:strokeColor="#FFFFFF"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:pathData="M7.5,9 H12" />
+
+    <!-- Raio integrado ao centro do elo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M13.2,5.8 L9.4,12.4 H12 L10.8,18.2 L15.2,10.8 H12.6 L14.1,5.8 Z" />
 </vector>
