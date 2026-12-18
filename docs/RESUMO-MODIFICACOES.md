@@ -311,3 +311,20 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e conferência visual no dispositivo: **pendentes**.
+
+
+## Melhoria da tela de anexos
+
+**Arquivos:**
+- `src/main/res/values-pt-rBR/strings.xml`
+- `src/main/java/eu/siacs/conversations/utils/UIHelper.java`
+
+- Refinulados os textos da tela **Anexos** para usar termos mais naturais e consistentes em português do Brasil: **Recebimento**, **Envio** e **Baixar automaticamente**.
+- Melhoradas as descrições de salvamento na galeria, compressão de imagens, qualidade dos vídeos e envio automático de gravações.
+- Padronizada a apresentação dos tamanhos como **KB** e **MB**, em vez de **KiB** e **MiB**. Os limites e cálculos internos continuam usando os mesmos valores em bytes (base 1024); nenhuma regra de download ou compressão foi modificada.
+- Nenhuma lógica de criptografia, contas, conexão ou transferência de arquivos foi alterada.
+
+## Validação da tela de anexos
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e conferência visual no dispositivo: **pendentes**.
