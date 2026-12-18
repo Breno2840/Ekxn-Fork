@@ -1200,4 +1200,5 @@
     <string name="existing_account_description">Informe seu endereço de conta e sua senha para entrar e continuar suas conversas.</string>
     <string name="provider_registration_title">Create an account with another provider</string>
     <string name="provider_registration_description">Choose an XMPP provider and enter the account address and password you want to use. You can connect with people on other compatible servers.</string>
+    <string name="foreground_service_notification_text">Keeping you connected</string>
 </resources>
