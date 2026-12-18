@@ -403,9 +403,9 @@ public class ConversationsOverviewFragment extends XmppFragment {
         this.binding =
                 DataBindingUtil.inflate(
                         inflater, R.layout.fragment_conversations_overview, container, false);
-        this.binding.searchBar.addMenuProvider(
+        this.binding.overviewToolbar.addMenuProvider(
                 menuProvider, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
-        this.binding.searchBar.addMenuProvider(
+        this.binding.overviewToolbar.addMenuProvider(
                 globalMenuProvider, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
         this.binding
                 .searchView
