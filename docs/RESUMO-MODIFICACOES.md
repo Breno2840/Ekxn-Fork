@@ -402,3 +402,11 @@ Branch: `security/encrypted-local-database`
 - Mantido o elo como símbolo principal; o ícone de desconexão continua com a barra diagonal.
 - Nenhuma alteração na lógica de conexão ou nas notificações.
 - Build e conferência visual pendentes.
+
+
+### Integração do raio nos ícones de conexão
+- Reintroduzido o raio como parte central do desenho do elo nos ícones conectado e desconectado.
+- O raio agora fica dentro da composição do símbolo, em vez de aparecer como um traço separado abaixo dele.
+- O ícone desconectado mantém a diagonal sobre o mesmo desenho.
+- Mantida a seleção dos recursos e toda a lógica de notificação/conexão.
+- Build e conferência visual na barra de status: pendentes.
