@@ -5,36 +5,56 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Elo de conexão -->
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M10,5 H7 A4,4 0 0 0 3,9 A4,4 0 0 0 7,13 H10" />
+    <!-- Lado superior esquerdo da barra (recorte com folga) -->
+    <group>
+        <clip-path android:pathData="M0,0 L21.4,0 L0,21.4 Z" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:pathData="M9.1,11 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0
+                              M15.6,4.1 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M17.7,13.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M12.4,19.4 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3,16.6 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3.5,5.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:pathData="M13.34,8.98 L16.23,5.42
+                              M14.13,11.92 L17.81,13.3
+                              M12.41,13.5 L13.63,17.77
+                              M9.67,12.62 L6.03,15.54
+                              M9.65,9.4 L6.54,6.95" />
+    </group>
 
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M14,5 H17 A4,4 0 0 1 21,9 V10" />
+    <!-- Lado inferior direito da barra -->
+    <group>
+        <clip-path android:pathData="M24,24 L24,1.8 L1.8,24 Z" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:pathData="M9.1,11 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0
+                              M15.6,4.1 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M17.7,13.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M12.4,19.4 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3,16.6 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3.5,5.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:pathData="M13.34,8.98 L16.23,5.42
+                              M14.13,11.92 L17.81,13.3
+                              M12.41,13.5 L13.63,17.77
+                              M9.67,12.62 L6.03,15.54
+                              M9.65,9.4 L6.54,6.95" />
+    </group>
 
+    <!-- Barra diagonal -->
     <path
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
-        android:pathData="M7.5,9 H12" />
-
-    <!-- Raio integrado ao centro do elo -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M13.2,5.8 L9.4,12.4 H12 L10.8,18.2 L15.2,10.8 H12.6 L14.1,5.8 Z" />
-    <!-- Diagonal identifica a ausência de conexão -->
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:pathData="M20.5,2.5 L4.5,21.5" />
+        android:pathData="M21,2.6 L3.1,20.5" />
 </vector>
-
