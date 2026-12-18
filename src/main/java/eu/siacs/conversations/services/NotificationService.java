@@ -1830,7 +1830,7 @@ public class NotificationService {
             connected = Iterables.size(Iterables.filter(accounts, Account::isOnlineAndConnected));
         }
         mBuilder.setContentText(
-                mXmppConnectionService.getString(R.string.connected_accounts, connected, enabled));
+                mXmppConnectionService.getString(R.string.foreground_service_notification_text));
         final PendingIntent openIntent = createOpenConversationsIntent();
         if (openIntent != null) {
             mBuilder.setContentIntent(openIntent);
