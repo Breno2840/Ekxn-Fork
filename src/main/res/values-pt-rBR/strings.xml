@@ -2,6 +2,7 @@
 <resources>
     <string name="action_settings">Configurações</string>
     <string name="action_accounts">Gerenciar contas</string>
+    <string name="manage_accounts_settings_summary">Adicione, alterne e gerencie suas contas</string>
     <string name="action_account">Gerenciar conta</string>
     <string name="action_contact_details">Detalhes do contato</string>
     <string name="action_muc_details">Detalhes do grupo</string>
