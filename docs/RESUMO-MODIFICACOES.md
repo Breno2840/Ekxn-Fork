@@ -263,3 +263,21 @@ Branch: `security/encrypted-local-database`
 
 - Recursos integrados na branch `security/encrypted-local-database`.
 - Build Android, instalação e conferência visual em dispositivo: **pendentes**.
+
+
+## Texto da notificação persistente de conexão
+
+**Arquivos:**
+- `src/main/java/eu/siacs/conversations/services/NotificationService.java`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Substituído o texto técnico com a contagem de contas por **“Mantendo você conectado”** na notificação persistente do serviço.
+- Mantidos o título **Ekxn**, o cálculo interno das contas conectadas e a seleção do ícone de conexão/desconexão.
+- A notificação continua persistente e o serviço continua responsável por manter a conexão em segundo plano.
+- Nenhuma lógica de conexão XMPP, autenticação, criptografia ou banco de dados foi alterada.
+
+## Validação da notificação persistente
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e teste visual no dispositivo: **pendentes**.
