@@ -294,3 +294,20 @@ Branch: `security/encrypted-local-database`
 
 - Código e documentação atualizados na branch `security/encrypted-local-database`.
 - Build, instalação e teste de deslizar a notificação no dispositivo: **pendentes**.
+
+
+## Reposicionamento do menu principal
+
+**Arquivos:**
+- `src/main/res/layout/fragment_conversations_overview.xml`
+- `src/main/java/eu/siacs/conversations/ui/ConversationsOverviewFragment.java`
+
+- Movidos os menus dos três pontinhos da barra de pesquisa para uma barra de ferramentas própria, alinhada à direita do cabeçalho superior, ao lado do nome Ekxn.
+- A opção **Configurações** e as demais ações existentes continuam usando os mesmos menus e listeners; somente o ponto de ancoragem visual foi alterado.
+- A barra de pesquisa deixa de receber o menu de opções, evitando que o popup cubra o campo de pesquisa.
+- Nenhuma lógica de contas, conversas, conexão ou criptografia foi modificada.
+
+## Validação do reposicionamento do menu
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e conferência visual no dispositivo: **pendentes**.
