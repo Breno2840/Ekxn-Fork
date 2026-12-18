@@ -240,3 +240,26 @@ Branch: `security/encrypted-local-database`
 
 - Integração registrada na branch `security/encrypted-local-database`.
 - Build, instalação e conferência visual no launcher: **pendentes**.
+
+## Integração completa do novo ícone do Ekxn
+
+**Origem dos arquivos:** `artwork/app-icon/android8/`
+
+**Recursos integrados:**
+- `src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/new_launcher*.png`
+- `src/main/res/mipmap-anydpi-v26/new_launcher.xml`
+- `src/main/res/mipmap-anydpi-v26/new_launcher_round.xml`
+- `src/conversations/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/new_launcher.png`
+- `src/conversations/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/new_launcher_round.png`
+
+- Integrados os ícones compostos normal e arredondado nas cinco densidades Android, além das camadas de fundo, primeiro plano e versão monocromática na source set principal.
+- Os XMLs adaptativos apontam para os recursos `new_launcher_background`, `new_launcher_foreground` e `new_launcher_monochrome`.
+- Substituídos também os PNGs legados da source set `src/conversations/res`, que tinham precedência sobre os recursos da source set principal e manteriam o ícone anterior em dispositivos/variantes que os utilizassem.
+- Mantidos os nomes `new_launcher` já referenciados pelos manifestos. Nenhum manifesto precisou ser alterado.
+- O pacote original permanece preservado em `artwork/app-icon/android8/`.
+- Nenhum código de criptografia, banco de dados, autenticação ou protocolo foi alterado.
+
+## Validação da integração do ícone
+
+- Recursos integrados na branch `security/encrypted-local-database`.
+- Build Android, instalação e conferência visual em dispositivo: **pendentes**.
