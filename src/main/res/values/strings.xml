@@ -1046,9 +1046,9 @@
     <string name="pref_attachments_summary">File size, Image compression, Video quality</string>
     <string name="pref_notifications_summary">Grace period, Ringtone, Vibration, Strangers</string>
     <string name="pref_category_storage">Storage</string>
-    <string name="pref_category_storage_summary">Choose where received media is stored.</string>
-    <string name="pref_category_receiving_summary">Set the maximum file size for automatic downloads.</string>
-    <string name="pref_category_sending_summary">Choose how images, videos, and recordings are sent.</string>
+    <string name="pref_category_storage_summary">Where received media is saved.</string>
+    <string name="pref_category_receiving_summary">Automatic download size limit.</string>
+    <string name="pref_category_sending_summary">Media sending options.</string>
     <string name="pref_category_sending">Sending</string>
     <string name="pref_category_receiving">Receiving</string>
     <string name="pref_automatic_download">Automatic download</string>
