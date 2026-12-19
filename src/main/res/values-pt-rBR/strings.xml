@@ -973,9 +973,9 @@
     <string name="start_chat">Iniciar conversa</string>
     <string name="no_certificate_selected">Nenhum certificado de cliente selecionado!</string>
     <string name="pref_category_storage">Armazenamento</string>
-    <string name="pref_category_storage_summary">Escolha onde as mídias recebidas serão armazenadas.</string>
-    <string name="pref_category_receiving_summary">Defina o tamanho máximo dos arquivos que serão baixados automaticamente.</string>
-    <string name="pref_category_sending_summary">Configure como imagens, vídeos e gravações serão enviados.</string>
+    <string name="pref_category_storage_summary">Onde salvar as mídias recebidas.</string>
+    <string name="pref_category_receiving_summary">Limite para downloads automáticos.</string>
+    <string name="pref_category_sending_summary">Opções de envio de mídias.</string>
     <string name="pref_category_sending">Envio</string>
     <string name="pref_category_receiving">Recebimento</string>
     <string name="pref_automatic_download">Baixar automaticamente</string>
