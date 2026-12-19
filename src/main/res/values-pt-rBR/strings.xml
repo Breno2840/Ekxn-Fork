@@ -2,6 +2,7 @@
 <resources>
     <string name="action_settings">Configurações</string>
     <string name="action_accounts">Gerenciar contas</string>
+    <string name="manage_accounts_settings_summary">Adicione, alterne e gerencie suas contas</string>
     <string name="action_account">Gerenciar conta</string>
     <string name="action_contact_details">Detalhes do contato</string>
     <string name="action_muc_details">Detalhes do grupo</string>
@@ -475,10 +476,10 @@
     <string name="notify_only_when_highlighted">Apenas notificar ao ser mencionado</string>
     <string name="notify_never">Notificações desativadas</string>
     <string name="notify_paused">Notificações pausadas</string>
-    <string name="pref_picture_compression">Compressão de imagem</string>
-    <string name="pref_picture_compression_summary">Dica: Use \'Selecionar arquivo\' ao invés de \'Selecionar imagem\' para enviar uma cópia da imagem original, sem redução de qualidade.</string>
+    <string name="pref_picture_compression">Compressão de imagens</string>
+    <string name="pref_picture_compression_summary">Escolha quando reduzir o tamanho das imagens antes do envio. Para enviar uma imagem sem compressão, use a opção “Selecionar arquivo”.</string>
     <string name="always">Sempre</string>
-    <string name="large_images_only">Apenas imagens grandes</string>
+    <string name="large_images_only">Somente imagens grandes</string>
     <string name="battery_optimizations_enabled">Otimizações de bateria ativadas</string>
     <string name="battery_optimizations_enabled_explained">O seu dispositivo está usando uma otimização intensa de bateria para o %1$s, o que pode atrasar notificações ou causar até mesmo a perda de mensagens.\nÉ recomendado desativar essa otimização.</string>
     <string name="battery_optimizations_enabled_dialog">O seu dispositivo está usando uma otimização intensa de bateria para o %1$s, o que pode levar a atrasos nas atualizações ou causar até mesmo a perda de mensagens.\n\nSerá solicitado que você desative elas.</string>
@@ -497,7 +498,7 @@
     <string name="magic_create_text">Há um guia configurado na criação de conta no conversations.im. \nAo usar o conversations.im, você também poderá se comunicar com usuários de outros provedores, é só fornecer seu endereço XMPP completo.</string>
     <string name="your_full_jid_will_be">Seu endereço XMPP completo será: %s</string>
     <string name="create_account">Criar conta</string>
-    <string name="use_own_provider">Usar meu próprio provedor</string>
+    <string name="use_own_provider">Escolher outro provedor</string>
     <string name="pick_your_username">Escolha seu nome de usuário</string>
     <string name="pref_manually_change_presence">Disponibilidade manual</string>
     <string name="pref_manually_change_presence_summary">Configure sua disponibilidade ao editar a sua mensagem de estado.</string>
@@ -722,8 +723,8 @@
     <string name="group_chat_members">Participantes</string>
     <string name="media_browser">Navegador de mídia</string>
     <string name="security_violation_not_attaching_file">Arquivo omitido devido à uma violação de segurança.</string>
-    <string name="pref_video_compression">Qualidade do vídeo</string>
-    <string name="pref_video_compression_summary">Qualidade mais baixa significa arquivos menores</string>
+    <string name="pref_video_compression">Qualidade dos vídeos</string>
+    <string name="pref_video_compression_summary">Resoluções menores geram arquivos mais leves. Escolha “Original” para enviar sem compressão.</string>
     <string name="video_360p">Baixa (360p)</string>
     <string name="video_720p">Alta (720p)</string>
     <string name="cancelled">cancelado</string>
@@ -824,7 +825,7 @@
     <string name="search_channels">Pesquisar canais</string>
     <string name="channel_discovery_opt_in_title">Possível violação de privacidade!</string>
     <string name="i_already_have_an_account">Eu já tenho uma conta</string>
-    <string name="add_existing_account">Adicionar uma conta existente</string>
+    <string name="add_existing_account">Adicionar conta</string>
     <string name="register_new_account">Cadastrar uma nova conta</string>
     <string name="this_looks_like_a_domain">Isto se parece com um endereço de domínio</string>
     <string name="add_anway">Adicionar mesmo assim</string>
@@ -944,7 +945,7 @@
     <string name="title_activity_share_with">Compartilhar com…</string>
     <string name="action_archive_chat">Arquivar conversa</string>
     <string name="title_activity_new_chat">Nova conversa</string>
-    <string name="send_encrypted_message">Enviar mensagem criptografada</string>
+    <string name="send_encrypted_message">Mensagem criptografada</string>
     <string name="account_state_logged_out">Desconectada</string>
     <string name="remove_bookmark">Gostaria de remover o favorito de %s?</string>
     <string name="unsupported_operation">Operação não suportada</string>
@@ -971,9 +972,14 @@
     <string name="call_integration_not_available">A integração de chamada não está disponível!</string>
     <string name="start_chat">Iniciar conversa</string>
     <string name="no_certificate_selected">Nenhum certificado de cliente selecionado!</string>
-    <string name="pref_category_sending">Ao enviar</string>
-    <string name="pref_category_receiving">Ao receber</string>
-    <string name="pref_automatic_download">Descarregar automaticamente</string>
+    <string name="pref_category_storage">Armazenamento</string>
+    <string name="pref_category_storage_summary">Onde salvar as mídias recebidas.</string>
+    <string name="pref_category_receiving_summary">Limite para downloads automáticos.</string>
+    <string name="pref_category_sending_summary">Opções de envio de mídias.</string>
+    <string name="pref_category_sending">Envio</string>
+    <string name="pref_category_receiving">Recebimento</string>
+    <string name="pref_automatic_download">Baixar automaticamente</string>
+    <string name="file_size_up_to">Até %1$s</string>
     <string name="appearance">Aparência</string>
     <string name="pref_category_server_connection">Conexão com o servidor</string>
     <string name="pref_category_operating_system">Sistema operacional</string>
@@ -1021,8 +1027,8 @@
     <string name="pref_dynamic_colors">Cores dinâmicas</string>
     <string name="pref_dynamic_colors_summary">Cores do sistema (Material You)</string>
     <string name="outdated_backup_file_format">Você está tentando importar um backup com um formato desatualizado</string>
-    <string name="incoming_call_duration_timestamp">Chamada recebida (%s) · %s</string>
-    <string name="outgoing_call_duration_timestamp">Chamada realizada (%s) · %s</string>
+    <string name="incoming_call_duration_timestamp">Chamada recebida (%1$s) · %2$s</string>
+    <string name="outgoing_call_duration_timestamp">Chamada realizada (%1$s) · %2$s</string>
     <string name="outgoing_call_timestamp">Chamada enviada · %s</string>
     <string name="pref_up_push_account_title">Conta XMPP</string>
     <string name="pref_up_push_account_summary">A conta pela qual mensagens push serão recebidas.</string>
@@ -1177,9 +1183,9 @@
     <string name="video_1080p">Muito alta (1080p)</string>
     <string name="send">Enviar</string>
     <string name="pref_auto_send_recording">Enviar gravações automaticamente</string>
-    <string name="pref_auto_send_recording_summary">Enviar mensagens de voz automaticamente ao parar de gravar.</string>
+    <string name="pref_auto_send_recording_summary">As mensagens de voz são enviadas assim que você termina a gravação.</string>
     <string name="pref_save_to_gallery">Salvar na galeria</string>
-    <string name="pref_save_to_gallery_summary">Armazenar mídia nas pastas públicas automaticamente para que apareceram na sua galeria e no seu gerenciador de arquivos.</string>
+    <string name="pref_save_to_gallery_summary">Salvar mídias nas pastas públicas do dispositivo para que apareçam na galeria e no gerenciador de arquivos.</string>
     <plurals name="attachments_saved">
         <item quantity="one">%d arquivo de mídia salvo</item>
         <item quantity="many">%d de arquivos de mídia salvos</item>
@@ -1194,4 +1200,20 @@
     <string name="filter_media">Filtrar mídia</string>
     <string name="apply_filter">Aplicar</string>
     <string name="select_all">Selecionar tudo</string>
+    <string name="existing_account_title">Use sua conta existente</string>
+    <string name="existing_account_description">Informe seu endereço de conta e sua senha para entrar e continuar suas conversas.</string>
+    <string name="provider_registration_title">Criar conta em outro provedor</string>
+    <string name="provider_registration_description">Escolha um provedor XMPP e informe o endereço e a senha que deseja usar. Você poderá conversar com pessoas de outros servidores compatíveis.</string>
+    <string name="foreground_service_notification_text">Mantendo você conectado</string>
+    <string name="pref_updates">Atualizações</string>
+    <string name="pref_updates_summary">Confira novas versões do Ekxn e mantenha o aplicativo atualizado.</string>
+    <string name="updates_screen_title">Atualizações do Ekxn</string>
+    <string name="updates_coming_soon">Em preparação</string>
+    <string name="updates_coming_soon_summary">As atualizações pelo próprio aplicativo estão em preparação. Por enquanto, as novas versões continuam disponíveis no repositório do projeto.</string>
+    <string name="updates_auto_check">Verificação automática</string>
+    <string name="updates_auto_check_summary">Procurar novas versões periodicamente.</string>
+    <string name="updates_background_download">Download em segundo plano</string>
+    <string name="updates_background_download_summary">Baixar atualizações sem interromper o uso do aplicativo.</string>
+    <string name="updates_check_now">Verificar agora</string>
+    <string name="updates_not_available_yet">Disponível em uma atualização futura.</string>
 </resources>

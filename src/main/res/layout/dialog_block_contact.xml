@@ -5,7 +5,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="?dialogPreferredPadding">
+        android:paddingHorizontal="?dialogPreferredPadding"
+        android:paddingVertical="20dp">
 
         <TextView
             android:id="@+id/text"
@@ -17,7 +18,7 @@
             android:id="@+id/report_spam"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:text="@string/report_jid_as_spammer" />
 
     </LinearLayout>

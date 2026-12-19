@@ -9,7 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+import net.zetetic.database.sqlcipher.SQLiteDatabase;
 import android.net.Uri;
 import android.os.SystemClock;
 import android.util.Log;
@@ -453,13 +453,24 @@ public class ExportBackupWorker extends Worker {
 
     public static byte[] getKey(final String password, final byte[] salt)
             throws InvalidKeySpecException {
+        return getKey(password, salt, 3);
+    }
+
+    public static byte[] getKey(
+            final String password, final byte[] salt, final int backupVersion)
+            throws InvalidKeySpecException {
+        final String algorithm =
+                backupVersion >= 3 ? "PBKDF2WithHmacSHA256" : "PBKDF2WithHmacSHA1";
+        final int iterations = backupVersion >= 3 ? 600_000 : 1_024;
+        final int keyLength = backupVersion >= 3 ? 256 : 128;
         final SecretKeyFactory factory;
         try {
-            factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
+            factory = SecretKeyFactory.getInstance(algorithm);
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }
-        return factory.generateSecret(new PBEKeySpec(password.toCharArray(), salt, 1024, 128))
+        return factory.generateSecret(
+                new PBEKeySpec(password.toCharArray(), salt, iterations, keyLength))
                 .getEncoded();
     }
 

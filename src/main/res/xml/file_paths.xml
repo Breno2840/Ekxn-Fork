@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <external-path
-        name="external"
-        path="/" />
     <files-path
         name="attachments"
         path="attachments/" />
@@ -18,4 +15,7 @@
     <cache-path
         name="recordings"
         path="Recordings" />
+    <cache-path
+        name="attachment-cleartext"
+        path="attachment-cleartext/" />
 </paths>

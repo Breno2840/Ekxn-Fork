@@ -5,7 +5,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="?dialogPreferredPadding">
+        android:paddingHorizontal="?dialogPreferredPadding"
+        android:paddingVertical="20dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -14,7 +15,7 @@
             android:textAppearance="?textAppearanceBodyMedium" />
 
         <CheckBox
-            android:layout_marginTop="16sp"
+            android:layout_marginTop="20dp"
             android:id="@+id/do_not_show_again"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

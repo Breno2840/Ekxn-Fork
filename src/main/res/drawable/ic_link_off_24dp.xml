@@ -1,12 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:tint="?colorControlNormal"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <path
-        android:fillColor="@android:color/white"
-        android:pathData="M17,7h-4v1.9h4c1.71,0 3.1,1.39 3.1,3.1 0,1.43 -0.98,2.63 -2.31,2.98l1.46,1.46C20.88,15.61 22,13.95 22,12c0,-2.76 -2.24,-5 -5,-5zM16,11h-2.19l2,2L16,13zM2,4.27l3.11,3.11C3.29,8.12 2,9.91 2,12c0,2.76 2.24,5 5,5h4v-1.9L7,15.1c-1.71,0 -3.1,-1.39 -3.1,-3.1 0,-1.59 1.21,-2.9 2.76,-3.07L8.73,11L8,11v2h2.73L13,15.27L13,17h1.73l4.01,4L20,19.74 3.27,3 2,4.27z" />
+    <!-- Lado superior esquerdo da barra (recorte com folga) -->
+    <group>
+        <clip-path android:pathData="M0,0 L21.4,0 L0,21.4 Z" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:pathData="M9.1,11 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0
+                              M15.6,4.1 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M17.7,13.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M12.4,19.4 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3,16.6 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3.5,5.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:pathData="M13.34,8.98 L16.23,5.42
+                              M14.13,11.92 L17.81,13.3
+                              M12.41,13.5 L13.63,17.77
+                              M9.67,12.62 L6.03,15.54
+                              M9.65,9.4 L6.54,6.95" />
+    </group>
 
+    <!-- Lado inferior direito da barra -->
+    <group>
+        <clip-path android:pathData="M24,24 L24,1.8 L1.8,24 Z" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:pathData="M9.1,11 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0
+                              M15.6,4.1 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M17.7,13.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M12.4,19.4 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3,16.6 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0
+                              M3.5,5.9 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:pathData="M13.34,8.98 L16.23,5.42
+                              M14.13,11.92 L17.81,13.3
+                              M12.41,13.5 L13.63,17.77
+                              M9.67,12.62 L6.03,15.54
+                              M9.65,9.4 L6.54,6.95" />
+    </group>
+
+    <!-- Barra diagonal -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M21,2.6 L3.1,20.5" />
 </vector>

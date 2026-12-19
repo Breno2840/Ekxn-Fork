@@ -16,7 +16,7 @@
  * specific prior written permission.
  *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED,
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
  * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
  * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
@@ -77,11 +77,11 @@ import eu.siacs.conversations.ui.adapter.ConversationAdapter;
 import eu.siacs.conversations.ui.adapter.SearchSuggestionAdapter;
 import eu.siacs.conversations.ui.interfaces.OnConversationArchived;
 import eu.siacs.conversations.ui.interfaces.OnConversationSelected;
+import eu.siacs.conversations.ui.util.AvatarWorkerTask;
 import eu.siacs.conversations.ui.util.PendingActionHelper;
 import eu.siacs.conversations.ui.util.PendingItem;
 import eu.siacs.conversations.ui.util.ScrollState;
 import eu.siacs.conversations.ui.widget.AccountPickerDialog;
-import eu.siacs.conversations.utils.AccountUtils;
 import eu.siacs.conversations.utils.CharSequences;
 import eu.siacs.conversations.utils.XmppUriLauncher;
 import eu.siacs.conversations.xmpp.manager.BookmarkManager;
@@ -174,24 +174,15 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 @Override
                 public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                     menuInflater.inflate(R.menu.fragment_global, menu);
-                    AccountUtils.showHideMenuItems(menu);
                 }
 
                 @Override
                 public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                    final var id = menuItem.getItemId();
-                    if (id == R.id.action_settings) {
+                    if (menuItem.getItemId() == R.id.action_settings) {
                         startActivity(new Intent(requireContext(), SettingsActivity.class));
                         return true;
-                    } else if (id == R.id.action_accounts) {
-                        AccountUtils.launchManageAccounts(requireXmppActivity());
-                        return true;
-                    } else if (id == R.id.action_account) {
-                        AccountUtils.launchManageAccount(requireXmppActivity());
-                        return true;
-                    } else {
-                        return false;
                     }
+                    return false;
                 }
             };
 
@@ -412,9 +403,9 @@ public class ConversationsOverviewFragment extends XmppFragment {
         this.binding =
                 DataBindingUtil.inflate(
                         inflater, R.layout.fragment_conversations_overview, container, false);
-        this.binding.searchBar.addMenuProvider(
+        this.binding.overviewToolbar.addMenuProvider(
                 menuProvider, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
-        this.binding.searchBar.addMenuProvider(
+        this.binding.overviewToolbar.addMenuProvider(
                 globalMenuProvider, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
         this.binding
                 .searchView
@@ -440,6 +431,28 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 });
         this.binding.fab.setOnClickListener(
                 (view) -> StartConversationActivity.launch(getActivity()));
+
+        this.binding.accountAvatar.setOnClickListener(
+                view -> {
+                    final var service = requireXmppActivity().xmppConnectionService;
+                    if (service == null) {
+                        return;
+                    }
+                    final var account =
+                            Iterables.tryFind(
+                                            service.getAccounts(),
+                                            a -> a != null && a.isEnabled())
+                                    .orNull();
+                    if (account == null) {
+                        return;
+                    }
+                    final var intent =
+                            new Intent(requireContext(), PublishProfilePictureActivity.class);
+                    intent.putExtra(
+                            XmppActivity.EXTRA_ACCOUNT,
+                            account.getJid().asBareJid().toString());
+                    startActivity(intent);
+                });
 
         this.conversationsAdapter =
                 new ConversationAdapter(requireXmppActivity(), this.conversations);
@@ -649,6 +662,7 @@ public class ConversationsOverviewFragment extends XmppFragment {
                             + " or activity was null");
             return;
         }
+        updateAccountAvatar();
         this.binding.searchBar.invalidateMenu();
         this.requireXmppActivity()
                 .xmppConnectionService
@@ -673,6 +687,24 @@ public class ConversationsOverviewFragment extends XmppFragment {
                 setScrollPosition(scrollState);
             }
         }
+    }
+
+    private void updateAccountAvatar() {
+        if (binding == null) {
+            return;
+        }
+        final var service = requireXmppActivity().xmppConnectionService;
+        if (service == null) {
+            return;
+        }
+        final var account =
+                Iterables.tryFind(service.getAccounts(), a -> a != null && a.isEnabled())
+                        .orNull();
+        if (account == null) {
+            binding.accountAvatar.setImageResource(R.drawable.ic_person_24dp);
+            return;
+        }
+        AvatarWorkerTask.loadAvatar(account, binding.accountAvatar, R.dimen.avatar);
     }
 
     private void toggleHintVisibility() {

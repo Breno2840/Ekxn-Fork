@@ -2,6 +2,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <Preference
+        android:icon="@drawable/ic_person_24dp"
+        android:key="manage_accounts"
+        android:title="@string/action_accounts"
+        android:summary="@string/manage_accounts_settings_summary" />
+    <Preference
         android:icon="@drawable/ic_touch_app_24dp"
         app:fragment="eu.siacs.conversations.ui.fragment.settings.InterfaceSettingsFragment"
         app:summary="@string/pref_summary_appearance"
@@ -44,12 +49,18 @@
         android:title="@string/backup_and_restore"
         app:fragment="eu.siacs.conversations.ui.fragment.settings.BackupSettingsFragment" />
     <Preference
+        android:icon="@drawable/ic_download_24dp"
+        app:fragment="eu.siacs.conversations.ui.fragment.settings.UpdatesSettingsFragment"
+        app:summary="@string/pref_updates_summary"
+        app:title="@string/pref_updates" />
+    <Preference
         android:icon="@drawable/ic_cloud_sync_24dp"
         android:key="up"
         app:fragment="eu.siacs.conversations.ui.fragment.settings.UpSettingsFragment"
         app:summary="@string/unified_push_summary"
         app:title="@string/unified_push_distributor" />
     <Preference
+        android:icon="@drawable/ic_description_24dp"
         android:key="about"
         android:title="@string/title_activity_about_x">
         <intent

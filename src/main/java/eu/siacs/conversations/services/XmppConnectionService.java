@@ -1056,6 +1056,7 @@ public class XmppConnectionService extends Service {
     @SuppressLint("TrulyRandom")
     @Override
     public void onCreate() {
+        fileBackend.cleanupStaleCleartextCache();
         LibIdnXmppStringprep.setup();
         if (Compatibility.twentySix()) {
             mNotificationService.initializeChannels();

@@ -1830,7 +1830,7 @@ public class NotificationService {
             connected = Iterables.size(Iterables.filter(accounts, Account::isOnlineAndConnected));
         }
         mBuilder.setContentText(
-                mXmppConnectionService.getString(R.string.connected_accounts, connected, enabled));
+                mXmppConnectionService.getString(R.string.foreground_service_notification_text));
         final PendingIntent openIntent = createOpenConversationsIntent();
         if (openIntent != null) {
             mBuilder.setContentIntent(openIntent);
@@ -1838,7 +1838,8 @@ public class NotificationService {
         mBuilder.setWhen(0)
                 .setPriority(Notification.PRIORITY_MIN)
                 .setSmallIcon(connected > 0 ? R.drawable.ic_link_24dp : R.drawable.ic_link_off_24dp)
-                .setLocalOnly(true);
+                .setLocalOnly(true)
+                .setOngoing(true);
 
         if (Compatibility.twentySix()) {
             mBuilder.setChannelId("foreground");

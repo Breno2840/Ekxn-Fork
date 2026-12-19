@@ -6,7 +6,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="?dialogPreferredPadding">
+        android:paddingHorizontal="?dialogPreferredPadding"
+        android:paddingVertical="20dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -22,7 +23,7 @@
             android:maxLines="1"
             android:textAppearance="?textAppearanceBodyMedium"
             tools:text="test@example.com"
-            android:layout_marginVertical="12sp"/>
+            android:layout_marginVertical="16dp"/>
 
         <CheckBox
             android:id="@+id/delete_message"

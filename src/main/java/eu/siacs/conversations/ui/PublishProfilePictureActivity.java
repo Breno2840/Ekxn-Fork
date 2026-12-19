@@ -11,14 +11,11 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
-import com.canhub.cropper.CropImageContract;
-import com.canhub.cropper.CropImageContractOptions;
 import com.canhub.cropper.CropImageOptions;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.util.concurrent.FutureCallback;
@@ -62,15 +59,6 @@ public class PublishProfilePictureActivity extends XmppActivity
                 }
             };
 
-    final ActivityResultLauncher<CropImageContractOptions> cropImage =
-            registerForActivityResult(
-                    new CropImageContract(),
-                    cropResult -> {
-                        if (cropResult.isSuccessful()) {
-                            onAvatarPicked(cropResult.getUriContent());
-                        }
-                    });
-
     @Override
     public void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -109,8 +97,6 @@ public class PublishProfilePictureActivity extends XmppActivity
                     finish();
                 });
 
-        // A linha que abria a galeria foi removida daqui!
-        
         this.defaultUri = PhoneHelper.getProfilePictureUri(getApplicationContext());
         
         if (savedInstanceState != null) {
@@ -217,10 +203,6 @@ public class PublishProfilePictureActivity extends XmppActivity
         super.onSaveInstanceState(outState);
     }
 
-    public void pickAvatar(final Uri image) {
-        this.cropImage.launch(new CropImageContractOptions(image, getCropImageOptions()));
-    }
-
     public static CropImageOptions getCropImageOptions() {
         final CropImageOptions cropImageOptions = new CropImageOptions();
         cropImageOptions.aspectRatioX = 1;
@@ -231,13 +213,6 @@ public class PublishProfilePictureActivity extends XmppActivity
         cropImageOptions.minCropResultHeight = Config.AVATAR_THUMBNAIL_SIZE;
         cropImageOptions.minCropResultWidth = Config.AVATAR_THUMBNAIL_SIZE;
         return cropImageOptions;
-    }
-
-    private void onAvatarPicked(final Uri uri) {
-        this.avatarUri = uri;
-        if (xmppConnectionServiceBound) {
-            loadImageIntoPreview(uri);
-        }
     }
 
     @Override
@@ -257,14 +232,15 @@ public class PublishProfilePictureActivity extends XmppActivity
             @Override
             public void onSuccess(final NodeConfiguration.AccessModel result) {
                 accessModel = result;
-                binding.contactOnly.setChecked(result == NodeConfiguration.AccessModel.PRESENCE);
+                // Privacy-first default: avatar visibility is limited to contacts.
+                binding.contactOnly.setChecked(true);
                 binding.contactOnly.jumpDrawablesToCurrentState();
                 binding.contactOnly.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void onFailure(@NonNull Throwable t) {
-                binding.contactOnly.setChecked(false);
+                binding.contactOnly.setChecked(true);
                 binding.contactOnly.setVisibility(View.VISIBLE);
             }
         }, ContextCompat.getMainExecutor(getApplication()));
@@ -298,16 +274,6 @@ public class PublishProfilePictureActivity extends XmppActivity
         final Intent intent = getIntent();
         if (intent == null) return;
         this.mInitialAccountSetup = intent.getBooleanExtra("setup", false);
-
-        final Uri data = intent.getData();
-        final String account = intent.getStringExtra(EXTRA_ACCOUNT);
-        if (Intent.ACTION_ATTACH_DATA.equals(intent.getAction()) && data != null && account != null) {
-            pickAvatar(data);
-            final Intent replacement = new Intent(Intent.ACTION_MAIN);
-            replacement.putExtra(EXTRA_ACCOUNT, account);
-            setIntent(replacement);
-            return;
-        }
 
         if (this.mInitialAccountSetup) this.binding.cancelButton.setText(R.string.skip);
         configureActionBar(getSupportActionBar(), !this.mInitialAccountSetup);

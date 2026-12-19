@@ -2,6 +2,7 @@
 <resources>
     <string name="action_settings">Settings</string>
     <string name="action_accounts">Manage accounts</string>
+    <string name="manage_accounts_settings_summary">Add, switch, and manage your accounts</string>
     <string name="action_account">Manage account</string>
     <string name="action_archive_chat">Archive chat</string>
     <string name="action_contact_details">Contact details</string>
@@ -540,6 +541,7 @@
     <string name="no_application_to_share_uri">No app found to share URI</string>
     <string name="share_uri_with">Share URI with…</string>
     <string name="welcome_header">Join the Conversation</string>
+    <string name="welcome_action_header">Let’s get started</string>
     <string name="welcome_header_quicksy">Welcome to Quicksy!</string>
     <string name="welcome_text_quicksy_static" translatable="false"><![CDATA[· Quicksy syncs your contact list in regular intervals to make suggestions about possible contacts who are already on Quicksy even when the app is closed or not in use.<br>· Quicksy shares and stores images, audio recordings, videos and other media to deliver them to the intended recipients. Files will be stored for up to 30 days.<br><br>Find more information in our <a href="https://quicksy.im/privacy.htm">Privacy Policy</a>.]]></string>
     <string name="agree_and_continue">Agree and continue</string>
@@ -943,8 +945,8 @@
     <string name="reconnecting_video_call">Reconnecting video call</string>
     <string name="disable_tor_to_make_call">Disable Tor to make calls</string>
     <string name="incoming_call">Incoming call</string>
-    <string name="incoming_call_duration_timestamp">Incoming call (%s) · %s</string>
-    <string name="outgoing_call_duration_timestamp">Outgoing call (%s) · %s</string>
+    <string name="incoming_call_duration_timestamp">Incoming call (%1$s) · %2$s</string>
+    <string name="outgoing_call_duration_timestamp">Outgoing call (%1$s) · %2$s</string>
     <string name="missed_call_timestamp">Missed call · %s</string>
     <string name="outgoing_call">Outgoing call</string>
     <string name="outgoing_call_timestamp">Outgoing call · %s</string>
@@ -1043,9 +1045,14 @@
     <string name="notifications">Notifications</string>
     <string name="pref_attachments_summary">File size, Image compression, Video quality</string>
     <string name="pref_notifications_summary">Grace period, Ringtone, Vibration, Strangers</string>
+    <string name="pref_category_storage">Storage</string>
+    <string name="pref_category_storage_summary">Where received media is saved.</string>
+    <string name="pref_category_receiving_summary">Automatic download size limit.</string>
+    <string name="pref_category_sending_summary">Media sending options.</string>
     <string name="pref_category_sending">Sending</string>
     <string name="pref_category_receiving">Receiving</string>
     <string name="pref_automatic_download">Automatic download</string>
+    <string name="file_size_up_to">Up to %1$s</string>
     <string name="appearance">Appearance</string>
     <string name="pref_light_dark_mode">Light/dark mode</string>
     <string name="pref_allow_screenshots">Allow screenshots</string>
@@ -1194,4 +1201,20 @@
     <string name="attachment_choice_contact">Contact</string>
     <string name="note_to_self">Note to self</string>
     <string name="invalid_contact">Could not parse contact</string>
+    <string name="existing_account_title">Use sua conta existente</string>
+    <string name="existing_account_description">Informe seu endereço de conta e sua senha para entrar e continuar suas conversas.</string>
+    <string name="provider_registration_title">Create an account with another provider</string>
+    <string name="provider_registration_description">Choose an XMPP provider and enter the account address and password you want to use. You can connect with people on other compatible servers.</string>
+    <string name="foreground_service_notification_text">Keeping you connected</string>
+    <string name="pref_updates">Updates</string>
+    <string name="pref_updates_summary">Check for new Ekxn versions and keep the app up to date.</string>
+    <string name="updates_screen_title">Ekxn updates</string>
+    <string name="updates_coming_soon">In preparation</string>
+    <string name="updates_coming_soon_summary">In-app updates are being prepared. For now, new versions remain available in the project repository.</string>
+    <string name="updates_auto_check">Automatic checks</string>
+    <string name="updates_auto_check_summary">Periodically look for new versions.</string>
+    <string name="updates_background_download">Background download</string>
+    <string name="updates_background_download_summary">Download updates without interrupting app use.</string>
+    <string name="updates_check_now">Check now</string>
+    <string name="updates_not_available_yet">Available in a future update.</string>
 </resources>

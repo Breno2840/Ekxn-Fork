@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-    <PreferenceCategory android:title="@string/pref_category_engagement_notifications">
+    <PreferenceCategory
+        android:icon="@drawable/ic_notifications_24dp"
+        android:title="@string/pref_category_engagement_notifications">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/confirm_messages"
             android:icon="@drawable/ic_done_all_24dp"
@@ -27,7 +29,9 @@
             android:title="@string/pref_entity_time" />
 
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_category_interaction">
+    <PreferenceCategory
+        android:icon="@drawable/ic_touch_app_24dp"
+        android:title="@string/pref_category_interaction">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/allow_message_correction"
             android:icon="@drawable/ic_edit_24dp"
@@ -41,7 +45,9 @@
             android:summary="@string/pref_accept_invites_from_strangers_summary"
             android:title="@string/pref_accept_invites_from_strangers" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/peer_to_peer">
+    <PreferenceCategory
+        android:icon="@drawable/ic_network_node_24dp"
+        android:title="@string/peer_to_peer">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/use_relays"
             android:icon="@drawable/ic_location_disabled_24dp"
@@ -50,7 +56,9 @@
             android:title="@string/pref_use_relays" />
 
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_category_application">
+    <PreferenceCategory
+        android:icon="@drawable/ic_settings_24dp"
+        android:title="@string/pref_category_application">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/send_crash_reports"
             android:icon="@drawable/ic_report_24dp"

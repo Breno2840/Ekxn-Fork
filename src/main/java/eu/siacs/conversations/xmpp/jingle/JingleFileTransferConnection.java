@@ -958,6 +958,14 @@ public class JingleFileTransferConnection extends AbstractJingleConnection
 
     private void messageReceivedSuccess() {
         this.message.setTransferable(null);
+        final File completedWorkingFile = xmppConnectionService.getFileBackend().getFile(message);
+        try {
+            xmppConnectionService.getFileBackend().protectStoredFile(message, completedWorkingFile);
+        } catch (final IOException | java.security.GeneralSecurityException e) {
+            Log.e(Config.LOGTAG, "unable to protect received Jingle attachment", e);
+            onFileTransmissionFailed(e);
+            return;
+        }
         xmppConnectionService.getFileBackend().updateFileParams(message);
         xmppConnectionService.databaseBackend.createMessage(message);
         final File file = xmppConnectionService.getFileBackend().getFile(message);

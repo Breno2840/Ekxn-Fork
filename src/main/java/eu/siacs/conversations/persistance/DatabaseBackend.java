@@ -3,9 +3,8 @@ package eu.siacs.conversations.persistance;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
-import android.database.DatabaseUtils;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
+import net.zetetic.database.sqlcipher.SQLiteDatabase;
+import net.zetetic.database.sqlcipher.SQLiteOpenHelper;
 import android.os.Environment;
 import android.os.SystemClock;
 import android.util.Base64;
@@ -337,7 +336,7 @@ public class DatabaseBackend extends SQLiteOpenHelper {
     private final Context context;
 
     private DatabaseBackend(Context context) {
-        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+        super(context, DATABASE_NAME, DatabaseKeyManager.getDatabasePassphrase(context), null, DATABASE_VERSION, 0, null, null, false);
         this.context = context.getApplicationContext();
     }
 
@@ -2492,25 +2491,26 @@ public class DatabaseBackend extends SQLiteOpenHelper {
             FingerprintStatus.Trust.VERIFIED.toString(),
             FingerprintStatus.Trust.VERIFIED_X509.toString()
         };
-        return DatabaseUtils.queryNumEntries(
-                db,
-                SQLiteAxolotlStore.IDENTITIES_TABLENAME,
-                SQLiteAxolotlStore.ACCOUNT
-                        + " = ?"
-                        + " AND "
-                        + SQLiteAxolotlStore.NAME
-                        + " = ?"
-                        + " AND ("
-                        + SQLiteAxolotlStore.TRUST
-                        + " = ? OR "
-                        + SQLiteAxolotlStore.TRUST
-                        + " = ? OR "
-                        + SQLiteAxolotlStore.TRUST
-                        + " = ?)"
-                        + " AND "
-                        + SQLiteAxolotlStore.ACTIVE
-                        + " > 0",
-                args);
+        try (final Cursor cursor =
+                db.rawQuery(
+                        "SELECT COUNT(*) FROM "
+                                + SQLiteAxolotlStore.IDENTITIES_TABLENAME
+                                + " WHERE "
+                                + SQLiteAxolotlStore.ACCOUNT
+                                + " = ? AND "
+                                + SQLiteAxolotlStore.NAME
+                                + " = ? AND ("
+                                + SQLiteAxolotlStore.TRUST
+                                + " = ? OR "
+                                + SQLiteAxolotlStore.TRUST
+                                + " = ? OR "
+                                + SQLiteAxolotlStore.TRUST
+                                + " = ?) AND "
+                                + SQLiteAxolotlStore.ACTIVE
+                                + " > 0",
+                        args)) {
+            return cursor.moveToFirst() ? cursor.getLong(0) : 0;
+        }
     }
 
     private void storeIdentityKey(
