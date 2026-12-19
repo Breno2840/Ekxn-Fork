@@ -228,12 +228,12 @@
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="20dp"
             android:background="@android:color/transparent"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp">
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="92dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:cardCornerRadius="32dp"
                 app:cardElevation="0dp"
