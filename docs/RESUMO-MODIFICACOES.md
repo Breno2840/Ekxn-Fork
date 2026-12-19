@@ -426,3 +426,10 @@ Branch: `security/encrypted-local-database`
 - Mantidos o texto "Mensagem criptografada", os ícones, as ações e o comportamento de envio; a alteração é somente de layout.
 - Nenhuma lógica de criptografia, conexão ou armazenamento foi modificada.
 - Build e conferência em diferentes proporções de tela: pendentes.
+
+
+### Espaçamento entre balões de mensagens agrupadas
+- Ajustado `bubble_vertical_padding_minimum` de 0dp para 3dp, criando uma separação vertical sutil entre balões consecutivos que pertencem ao mesmo agrupamento.
+- Mantido o espaçamento padrão das mensagens não agrupadas e preservados cores, formatos, avatares e comportamento da conversa.
+- Nenhuma lógica de mensagens ou criptografia foi alterada.
+- Build e conferência visual no aparelho: pendentes.
