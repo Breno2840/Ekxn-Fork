@@ -418,3 +418,11 @@ Branch: `security/encrypted-local-database`
 - Substituída a tentativa anterior de integrar um raio ao elo. Os recursos continuam com os mesmos nomes usados pelo serviço de notificações.
 - Nenhuma lógica de conexão, notificação ou criptografia foi modificada.
 - Build e conferência visual na barra de status: pendentes.
+
+
+### Ajustes responsivos em Anexos e no campo de mensagem
+- Encurtados os resumos das categorias Armazenamento, Recebimento e Envio para evitar reticências em telas estreitas, mantendo a explicação de cada seção.
+- Compactados os botões de emoji e anexo no compositor de mensagens, reduzindo dimensões e espaçamentos internos para liberar largura ao texto de entrada.
+- Mantidos o texto "Mensagem criptografada", os ícones, as ações e o comportamento de envio; a alteração é somente de layout.
+- Nenhuma lógica de criptografia, conexão ou armazenamento foi modificada.
+- Build e conferência em diferentes proporções de tela: pendentes.
