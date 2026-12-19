@@ -88,14 +88,19 @@
                     android:background="@drawable/background_message_bubble"
                     android:backgroundTint="?colorTertiaryContainer"
                     android:orientation="vertical"
-                    android:paddingHorizontal="6dp"
+                    android:paddingHorizontal="4dp"
                     android:elevation="0dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/emoji_button"
                         style="?attr/materialIconButtonStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:padding="0dp"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
                         android:contentDescription="Abrir Emojis"
@@ -110,8 +115,8 @@
                         android:layout_toStartOf="@+id/attach_button"
                         android:layout_centerVertical="true"
                         android:layout_marginVertical="0dp"
-                        android:layout_marginStart="4dp"
-                        android:layout_marginEnd="4dp"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -157,8 +162,13 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/attach_button"
                         style="?attr/materialIconButtonStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:padding="0dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:checkable="true"
