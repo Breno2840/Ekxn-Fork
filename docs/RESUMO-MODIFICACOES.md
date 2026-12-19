@@ -433,3 +433,22 @@ Branch: `security/encrypted-local-database`
 - Mantido o espaçamento padrão das mensagens não agrupadas e preservados cores, formatos, avatares e comportamento da conversa.
 - Nenhuma lógica de mensagens ou criptografia foi alterada.
 - Build e conferência visual no aparelho: pendentes.
+
+
+## Reformulação visual da tela durante a chamada
+
+**Arquivo:**
+- `src/main/res/layout/activity_rtp_session.xml`
+
+- Reorganizado o cabeçalho da chamada com nome do contato centralizado, identificação XMPP em segundo plano visual e barra superior integrada à superfície do tema.
+- Criada uma apresentação central mais equilibrada para o avatar, com superfície circular, contorno discreto e melhor hierarquia para o tempo de chamada.
+- Reformulado o painel inferior de controles com superfície arredondada, contorno sutil e botão de encerramento em destaque.
+- Ajustadas dimensões e espaçamentos dos botões de atender, recusar, encerrar, microfone, áudio, vídeo e alternância de câmera, mantendo os IDs utilizados pelo binding.
+- Atualizados os acabamentos do aviso de compatibilidade, indicador de verificação, prévia da câmera local e identificação da conta.
+- Preservados os componentes e IDs esperados por `RtpSessionActivity`, incluindo estados de chamada, permissões, áudio/vídeo, Picture-in-Picture e ocultação automática dos controles durante chamadas de vídeo.
+- Nenhuma alteração foi feita na lógica de chamadas, conexão XMPP, autenticação ou criptografia.
+
+## Validação da tela durante a chamada
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Compilação, instalação e teste visual em chamadas reais de áudio e vídeo: **pendentes**.
