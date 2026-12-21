@@ -28,7 +28,6 @@ public class MainSettingsFragment extends PreferenceFragmentCompat {
         final var about = findPreference("about");
         final var connection = findPreference("connection");
         final var up = findPreference("up");
-        final var updates = findPreference("updates");
         if (about == null || connection == null || up == null) {
             throw new IllegalStateException(
                     "The preference resource file is missing some preferences");
@@ -47,10 +46,6 @@ public class MainSettingsFragment extends PreferenceFragmentCompat {
             connection.setSummary(R.string.pref_connection_summary);
         }
         up.setVisible(!Strings.isNullOrEmpty(getString(R.string.default_push_server)));
-        // Keep the unfinished updater out of the user-facing settings until it works.
-        if (updates != null) {
-            updates.setVisible(false);
-        }
     }
 
     @Override
