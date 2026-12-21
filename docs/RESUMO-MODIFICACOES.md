@@ -452,3 +452,24 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Compilação, instalação e teste visual em chamadas reais de áudio e vídeo: **pendentes**.
+
+
+## Reorganização da tela principal de Configurações
+
+**Arquivos:**
+- `src/main/res/xml/preferences_main.xml`
+- `src/main/java/eu/siacs/conversations/ui/fragment/settings/MainSettingsFragment.java`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Reagrupadas as entradas em seções com hierarquia mais clara: Conta; Aparência e interação; Privacidade e proteção; Notificações e mídias; Conexão e dados.
+- Mantidas as mesmas telas, fragments, chaves de preferências e ações existentes.
+- A entrada de Atualizações permanece no código e na tela própria, mas fica temporariamente oculta na página principal até que a função de atualização esteja implementada.
+- UnifiedPush continua condicionado à existência de um servidor push padrão, como antes.
+- Nenhuma opção funcional foi removida e nenhum valor armazenado foi alterado.
+- Nenhuma lógica de criptografia, autenticação, conexão XMPP ou armazenamento foi modificada.
+
+## Validação da nova organização das Configurações
+
+- Alterações registradas na branch `security/encrypted-local-database`.
+- Build e conferência visual no dispositivo: **pendentes**.
