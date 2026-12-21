@@ -3,11 +3,9 @@ package eu.siacs.conversations.ui.fragment.settings;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceFragmentCompat;
-
 import eu.siacs.conversations.R;
 
-public class UpdatesSettingsFragment extends PreferenceFragmentCompat {
+public class UpdatesSettingsFragment extends XmppPreferenceFragment {
 
     @Override
     public void onCreatePreferences(
