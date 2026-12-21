@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"\n    android:title="@string/settings_section_notifications">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/settings_section_notifications">
     <!-- This preference links to the OS notification settings and only shows up on API >= 26 (Android 8) -->
     <PreferenceScreen
         android:icon="@drawable/ic_chat_24dp"
