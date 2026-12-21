@@ -513,3 +513,10 @@ Branch: `security/encrypted-local-database`
 - O painel e os cabeçalhos usam cores de superfície e contorno do tema ativo, para acompanhar os modos claro e escuro.
 - A tela de Atualizações também foi migrada para a classe-base compartilhada, mantendo sua estrutura e seus controles desativados.
 
+
+
+### Correção de compilação — Configurações
+
+- O build #234 identificou uma referência inválida ao atributo `colorPrimary` da biblioteca Material.
+- A referência foi ajustada para o atributo compatível de AppCompat em `MainSettingsFragment.java`.
+- Aguardando novo resultado do GitHub Actions para confirmar a compilação.
