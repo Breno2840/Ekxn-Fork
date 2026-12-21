@@ -38,6 +38,9 @@ public class SettingsActivity extends XmppActivity {
         final ActivitySettingsBinding binding =
                 DataBindingUtil.setContentView(this, R.layout.activity_settings);
         setSupportActionBar(binding.materialToolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
         Activities.setStatusAndNavigationBarColors(this, binding.getRoot());
 
         final var intent = getIntent();
