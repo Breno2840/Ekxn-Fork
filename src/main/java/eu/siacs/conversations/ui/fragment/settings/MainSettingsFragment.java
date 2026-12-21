@@ -69,21 +69,21 @@ public class MainSettingsFragment extends Fragment {
 
         addCategory(content, R.string.settings_group_experience,
                 new SettingItem(R.drawable.ic_touch_app_24dp, R.string.pref_title_interface,
-                        R.string.pref_summary_appearance, new InterfaceSettingsFragment()));
+                        R.string.settings_summary_interface, new InterfaceSettingsFragment()));
 
         addCategory(content, R.string.settings_group_privacy_security,
                 new SettingItem(R.drawable.ic_security_24dp, R.string.pref_title_security,
-                        R.string.pref_summary_security, new SecuritySettingsFragment()),
+                        R.string.settings_summary_security, new SecuritySettingsFragment()),
                 new SettingItem(R.drawable.ic_privacy_tip_24dp, R.string.pref_privacy,
-                        R.string.pref_privacy_summary, new PrivacySettingsFragment()),
+                        R.string.settings_summary_privacy, new PrivacySettingsFragment()),
                 new SettingItem(R.drawable.ic_lightbulb_24dp, R.string.pref_presence_settings,
                         R.string.pref_presence_settings_summary, new AvailabilitySettingsFragment()));
 
         addCategory(content, R.string.settings_group_notifications_media,
                 new SettingItem(R.drawable.ic_notifications_24dp, R.string.notifications,
-                        R.string.pref_notifications_summary, new NotificationsSettingsFragment()),
+                        R.string.settings_summary_notifications, new NotificationsSettingsFragment()),
                 new SettingItem(R.drawable.ic_attachment_24dp, R.string.pref_attachments,
-                        R.string.pref_attachments_summary, new AttachmentsSettingsFragment()));
+                        R.string.settings_summary_attachments, new AttachmentsSettingsFragment()));
 
         final SettingItem connection = new SettingItem(R.drawable.ic_settings_ethernet_24dp,
                 R.string.pref_connection_options, R.string.pref_connection_summary_w_cd,
