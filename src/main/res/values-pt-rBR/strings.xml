@@ -1225,4 +1225,16 @@
     <string name="settings_home_description">Personalize o Ekxn e ajuste como suas conversas funcionam.</string>
     <string name="settings_group_about">Sobre</string>
     <string name="settings_about_summary">Versão, créditos e licenças do aplicativo.</string>
+    <string name="settings_section_fallback">Configurações</string>
+    <string name="settings_section_attachments">Anexos</string>
+    <string name="settings_section_availability">Disponibilidade</string>
+    <string name="settings_section_backup">Backup e restauração</string>
+    <string name="settings_section_connection">Conexão</string>
+    <string name="settings_section_interface">Aparência e interação</string>
+    <string name="settings_section_bubbles">Balões de conversa</string>
+    <string name="settings_section_notifications">Notificações</string>
+    <string name="settings_section_privacy">Privacidade</string>
+    <string name="settings_section_security">Segurança</string>
+    <string name="settings_section_unified_push">UnifiedPush</string>
+    <string name="settings_section_updates">Atualizações</string>
 </resources>
