@@ -473,3 +473,20 @@ Branch: `security/encrypted-local-database`
 
 - Alterações registradas na branch `security/encrypted-local-database`.
 - Build e conferência visual no dispositivo: **pendentes**.
+
+
+## Reformulação da página inicial de Configurações
+
+**Arquivos:**
+- `src/main/java/eu/siacs/conversations/ui/fragment/settings/MainSettingsFragment.java`
+- `src/main/java/eu/siacs/conversations/ui/activity/SettingsActivity.java`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Substituída a lista principal tradicional de preferências por uma página própria, com cabeçalho, descrição e cartões discretos para as categorias.
+- Cada opção mantém seu destino original; Gerenciar contas continua abrindo o gerenciamento de contas, e Sobre continua abrindo a tela de créditos/licenças.
+- Mantida a condição de exibição do UnifiedPush conforme a disponibilidade do servidor padrão.
+- Os cartões usam atributos de cor do tema Material 3, acompanhando as versões clara e escura sem cores fixas para superfícies.
+- A navegação para telas secundárias continua usando os fragments existentes e a pilha de retorno da atividade.
+- Nenhuma chave, valor de preferência, lógica de conta, conexão ou criptografia foi alterada.
+- Build e conferência visual em temas claro/escuro e telas estreitas: **pendentes**.
