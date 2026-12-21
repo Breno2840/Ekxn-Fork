@@ -1,6 +1,7 @@
 package eu.siacs.conversations.ui.fragment.settings;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
