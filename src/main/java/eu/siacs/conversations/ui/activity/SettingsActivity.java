@@ -4,7 +4,7 @@ import android.app.Notification;
 import android.os.Bundle;
 
 import androidx.databinding.DataBindingUtil;
-import androidx.preference.PreferenceFragmentCompat;
+import androidx.fragment.app.Fragment;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -42,7 +42,7 @@ public class SettingsActivity extends XmppActivity {
 
         final var intent = getIntent();
         final var categories = intent == null ? Collections.emptySet() : intent.getCategories();
-        final PreferenceFragmentCompat preferenceFragment;
+        final Fragment preferenceFragment;
         if (ImmutableSet.of(Notification.INTENT_CATEGORY_NOTIFICATION_PREFERENCES)
                 .equals(categories)) {
             preferenceFragment = new NotificationsSettingsFragment();
