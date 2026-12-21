@@ -1266,4 +1266,10 @@ This will allow your server administrator to read your messages, but it might be
     <string name="settings_section_security">Security</string>
     <string name="settings_section_unified_push">UnifiedPush</string>
     <string name="settings_section_updates">Updates</string>
+    <string name="settings_summary_interface">Themes, colors and interface behavior.</string>
+    <string name="settings_summary_security">Encryption, certificates and connection protection.</string>
+    <string name="settings_summary_privacy">Presence, confirmations and interaction controls.</string>
+    <string name="settings_summary_notifications">Alerts, sounds and media preferences.</string>
+    <string name="settings_summary_attachments">Download limits and file sending options.</string>
+    <string name="settings_summary_backup">Create backups and manage automatic copies.</string>
 </resources>
