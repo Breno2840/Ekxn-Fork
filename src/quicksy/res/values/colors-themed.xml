@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="ekxn_ripple_light">#1F456B55</color>
+    <color name="ekxn_ripple_dark">#24B0D4B8</color>
     <color name="md_theme_light_primary">#3D0E8F</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer">#6B2DC4</color>
