@@ -508,3 +508,7 @@ Branch: `security/encrypted-local-database`
 - Mantidos os fragments, controles, chaves, valores e listeners existentes. A camada de apresentação não altera o comportamento das preferências.
 - Nenhuma lógica de criptografia, autenticação, conexão ou armazenamento foi modificada.
 - Build e validação visual das telas secundárias: **pendentes**.
+
+- As telas secundárias agora compartilham um painel Material 3 com cantos arredondados e contorno discreto, mantendo os controles de preferências originais dentro dele.
+- O painel e os cabeçalhos usam cores de superfície e contorno do tema ativo, para acompanhar os modos claro e escuro.
+
