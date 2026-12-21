@@ -7,7 +7,7 @@
         android:layout_height="fill_parent"
         android:fitsSystemWindows="true"
         android:orientation="vertical"
-        android:background="?android:colorBackground">
+        android:background="?attr/colorSurface">
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
@@ -27,6 +27,10 @@
             android:layout_width="fill_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:background="?attr/colorSurface"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp"
             android:divider="@android:color/transparent"
             android:dividerHeight="0dp" />
 
