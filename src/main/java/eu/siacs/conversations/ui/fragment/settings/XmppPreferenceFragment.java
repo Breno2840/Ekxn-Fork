@@ -2,6 +2,7 @@ package eu.siacs.conversations.ui.fragment.settings;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.preference.ListPreference;
 
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.card.MaterialCardView;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
@@ -59,8 +61,21 @@ public abstract class XmppPreferenceFragment extends PreferenceFragmentCompat {
         header.setPadding(dp(context, 22), dp(context, 22), dp(context, 22), dp(context, 16));
         page.addView(header, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        page.addView(preferences, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        final MaterialCardView panel = new MaterialCardView(context);
+        panel.setRadius(dp(context, 18));
+        panel.setCardElevation(0);
+        panel.setCardBackgroundColor(MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorSurfaceContainerLow, 0xfff4f5f2));
+        panel.setStrokeWidth(dp(context, 1));
+        panel.setStrokeColor(MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorOutlineVariant, 0xffdddddd));
+        preferences.setBackgroundColor(Color.TRANSPARENT);
+        panel.addView(preferences, new MaterialCardView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        final LinearLayout.LayoutParams panelParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
+        panelParams.setMargins(dp(context, 16), 0, dp(context, 16), dp(context, 16));
+        page.addView(panel, panelParams);
         return page;
     }
 
