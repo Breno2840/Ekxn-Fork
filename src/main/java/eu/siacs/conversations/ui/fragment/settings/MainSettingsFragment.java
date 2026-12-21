@@ -2,7 +2,6 @@ package eu.siacs.conversations.ui.fragment.settings;
 
 import android.content.Intent;
 import android.graphics.Typeface;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -158,7 +157,7 @@ public class MainSettingsFragment extends Fragment {
         row.setBackground(ContextCompat.getDrawable(context, android.R.drawable.list_selector_background));
         row.setClickable(true);
         row.setFocusable(true);
-        row.setContentDescription(getString(item.title));
+        row.setContentDescription(itemTitle(item));
 
         final ImageView icon = new ImageView(context);
         icon.setImageResource(item.icon);
@@ -170,7 +169,7 @@ public class MainSettingsFragment extends Fragment {
         final LinearLayout labels = new LinearLayout(context);
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.setGravity(Gravity.CENTER_VERTICAL);
-        final TextView title = text(getString(item.title), 15, colorOnSurface, true);
+        final TextView title = text(itemTitle(item), 15, colorOnSurface, true);
         labels.addView(title);
         final TextView summary = text(getString(item.summary), 12, colorOnSurfaceVariant, false);
         summary.setMaxLines(2);
@@ -182,7 +181,7 @@ public class MainSettingsFragment extends Fragment {
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         final ImageView arrow = new ImageView(context);
-        arrow.setImageResource(R.drawable.ic_chevron_right_24dp);
+        arrow.setImageResource(R.drawable.ic_navigate_next_24dp);
         arrow.setColorFilter(colorOnSurfaceVariant);
         row.addView(arrow, new LinearLayout.LayoutParams(dp(20), dp(20)));
 
@@ -190,7 +189,7 @@ public class MainSettingsFragment extends Fragment {
         return row;
     }
 
-    private void open(SettingItem item) {
+    private String itemTitle(SettingItem item) {\n        return item.about\n                ? getString(R.string.title_activity_about_x, BuildConfig.APP_NAME)\n                : getString(item.title);\n    }\n\n    private void open(SettingItem item) {
         if (item.manageAccounts) {
             AccountUtils.launchManageAccounts(requireActivity());
             return;
