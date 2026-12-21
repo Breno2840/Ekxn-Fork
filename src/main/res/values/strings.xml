@@ -1223,7 +1223,7 @@
     <string name="settings_group_notifications_media">Notifications and media</string>
     <string name="settings_group_connection_data">Connection and data</string>
 
-    <string name="settings_home_description">Personalize o Ekxn e ajuste como suas conversas funcionam.</string>
+    <string name="settings_home_description">Personalize Ekxn and adjust how your conversations work.</string>
     <string name="settings_group_about">Sobre</string>
     <string name="settings_about_summary">Versão, créditos e licenças do aplicativo.</string>
 </resources>
