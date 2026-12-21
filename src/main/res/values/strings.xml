@@ -85,7 +85,9 @@
     <string name="sharing_files_please_wait">Sharing files. Please wait…</string>
     <string name="action_clear_history">Clear history</string>
     <string name="clear_conversation_history">Clear chat history</string>
-    <string name="clear_histor_msg">Do you want to delete all messages in this chat?\n\n<b>Warning:</b> This will not influence messages stored on other devices or servers.</string>
+    <string name="clear_histor_msg">Do you want to delete all messages in this chat?
+
+<b>Warning:</b> This will not influence messages stored on other devices or servers.</string>
     <string name="delete_file_dialog">Delete file</string>
     <string name="delete_file_dialog_shared">This file has been shared with other chats.</string>
     <string name="delete_file_dialog_confirm">Are you sure you want to delete this file?</string>
@@ -116,9 +118,13 @@
     <string name="offering">offering…</string>
     <string name="waiting">waiting…</string>
     <string name="no_pgp_key">No OpenPGP Key found</string>
-    <string name="contact_has_no_pgp_key">Could not encrypt your message because your contact is not announcing their public key.\n\n<small>Please ask your contact to set up OpenPGP.</small></string>
+    <string name="contact_has_no_pgp_key">Could not encrypt your message because your contact is not announcing their public key.
+
+<small>Please ask your contact to set up OpenPGP.</small></string>
     <string name="no_pgp_keys">No OpenPGP Keys found</string>
-    <string name="contacts_have_no_pgp_keys">Could not encrypt your message because your contacts are not announcing their public keys.\n\n<small>Please ask them to set up OpenPGP.</small></string>
+    <string name="contacts_have_no_pgp_keys">Could not encrypt your message because your contacts are not announcing their public keys.
+
+<small>Please ask them to set up OpenPGP.</small></string>
     <string name="pref_general">General</string>
     <string name="pref_accept_files">Accept files</string>
     <string name="pref_accept_files_summary">Automatically accept files smaller than…</string>
@@ -156,7 +162,9 @@
     <string name="error_compressing_image">Could not convert image file</string>
     <string name="error_file_not_found">File not found</string>
     <string name="error_io_exception">General I/O error. Maybe you ran out of storage space?</string>
-    <string name="error_security_exception_during_image_copy">The app you used to select this image did not provide enough permissions to read the file.\n\n<small>Use a different file manager to choose an image</small>.</string>
+    <string name="error_security_exception_during_image_copy">The app you used to select this image did not provide enough permissions to read the file.
+
+<small>Use a different file manager to choose an image</small>.</string>
     <string name="error_security_exception">The app you used to share this file did not provide enough permissions.</string>
     <string name="account_status_unknown">Unknown</string>
     <string name="account_status_disabled">Temporarily disabled</string>
@@ -194,7 +202,8 @@
     <string name="mgmt_account_publish_avatar">Publish avatar</string>
     <string name="mgmt_account_publish_pgp">Publish OpenPGP public key</string>
     <string name="unpublish_pgp">Remove OpenPGP public key</string>
-    <string name="unpublish_pgp_message">Are you sure you want to remove your OpenPGP public key from your presence announcement?\nYour contacts will no longer be able to send you OpenPGP encrypted messages.</string>
+    <string name="unpublish_pgp_message">Are you sure you want to remove your OpenPGP public key from your presence announcement?
+Your contacts will no longer be able to send you OpenPGP encrypted messages.</string>
     <string name="openpgp_has_been_published">OpenPGP public key published.</string>
     <string name="mgmt_account_enable">Enable account</string>
     <string name="mgmt_account_delete_confirm_text">Are you sure you want to delete your account? Deleting your account erases your entire chat history</string>
@@ -252,8 +261,12 @@
     <string name="delete_bookmark">Delete bookmark</string>
     <string name="destroy_room">Destroy group chat</string>
     <string name="destroy_channel">Destroy channel</string>
-    <string name="destroy_room_dialog">Are you sure you want to destroy this group chat?\n\n<b>Warning:</b> The group chat will be completely removed on the server.</string>
-    <string name="destroy_channel_dialog">Are you sure you want to destroy this public channel?\n\n<b>Warning:</b> The channel will be completely removed on the server.</string>
+    <string name="destroy_room_dialog">Are you sure you want to destroy this group chat?
+
+<b>Warning:</b> The group chat will be completely removed on the server.</string>
+    <string name="destroy_channel_dialog">Are you sure you want to destroy this public channel?
+
+<b>Warning:</b> The channel will be completely removed on the server.</string>
     <string name="could_not_destroy_room">Could not destroy group chat</string>
     <string name="could_not_destroy_channel">Could not destroy channel</string>
     <string name="action_edit_subject">Edit group chat subject</string>
@@ -286,10 +299,14 @@
     <string name="enable">Enable</string>
     <string name="conference_requires_password">Group chat requires password</string>
     <string name="enter_password">Enter password</string>
-    <string name="request_presence_updates">Please request presence updates from your contact first.\n\n<small>This will be used to determine what chat app your contact is using</small>.</string>
+    <string name="request_presence_updates">Please request presence updates from your contact first.
+
+<small>This will be used to determine what chat app your contact is using</small>.</string>
     <string name="request_now">Request now</string>
     <string name="ignore">Ignore</string>
-    <string name="without_mutual_presence_updates"><b>Warning:</b> Sending this without mutual presence updates could cause unexpected problems.\n\n<small>Go to “Contact details” to verify your presence subscriptions.</small></string>
+    <string name="without_mutual_presence_updates"><b>Warning:</b> Sending this without mutual presence updates could cause unexpected problems.
+
+<small>Go to “Contact details” to verify your presence subscriptions.</small></string>
     <string name="pref_security_settings">Security</string>
     <string name="pref_allow_message_correction">Message edits</string>
     <string name="pref_allow_message_correction_summary">Allow your contacts to retroactively edit their messages</string>
@@ -372,8 +389,10 @@
     <string name="regenerate_omemo_key">Regenerate OMEMO key</string>
     <string name="clear_other_devices">Clear devices</string>
     <string name="clear_other_devices_desc">Are you sure you want to clear all other devices from the OMEMO announcement? The next time your devices connect, they will reannounce themselves, but might not receive messages sent meanwhile.</string>
-    <string name="error_no_keys_to_trust_server_error">There are no usable keys available for this contact.\nCould not fetch new keys from the server. Maybe there is something wrong with your contact’s server?</string>
-    <string name="error_no_keys_to_trust_presence">There are no usable keys available for this contact.\nMake sure you both have presence subscription.</string>
+    <string name="error_no_keys_to_trust_server_error">There are no usable keys available for this contact.
+Could not fetch new keys from the server. Maybe there is something wrong with your contact’s server?</string>
+    <string name="error_no_keys_to_trust_presence">There are no usable keys available for this contact.
+Make sure you both have presence subscription.</string>
     <string name="error_trustkeys_title">Something went wrong</string>
     <string name="fetching_history_from_server">Fetching history from server</string>
     <string name="no_more_history_on_server">No more history on server</string>
@@ -515,7 +534,9 @@
     <string name="no_contacts_permission">%1$s needs access to your contacts</string>
     <string name="quicksy_wants_your_consent">Quicksy asks for your consent to use your data</string>
     <string name="sync_with_contacts">Contact list integration</string>
-    <string name="sync_with_contacts_long">%1$s processes your contact list locally, on your device, to show you the names and profile pictures for matching contacts on XMPP.\n\nNo contact list data ever leaves your device!</string>
+    <string name="sync_with_contacts_long">%1$s processes your contact list locally, on your device, to show you the names and profile pictures for matching contacts on XMPP.
+
+No contact list data ever leaves your device!</string>
     <string name="sync_with_contacts_quicksy_static" translatable="false"><![CDATA[Quicksy syncs your contact list in regular intervals to make suggestions about possible contacts, who are already using the app, even when the app is closed or not in use.<br><br>Find more information in our <a href="https://quicksy.im/privacy.htm">Privacy Policy</a>.]]></string>
     <string name="notify_on_all_messages">Notify on all messages</string>
     <string name="notify_only_when_highlighted">Notify only when mentioned</string>
@@ -526,8 +547,11 @@
     <string name="always">Always</string>
     <string name="large_images_only">Large images only</string>
     <string name="battery_optimizations_enabled">Battery optimizations enabled</string>
-    <string name="battery_optimizations_enabled_explained">Your device is employing heavy battery optimizations for %1$s which may lead to delayed notifications or even message loss.\nIt is recommended to disable them.</string>
-    <string name="battery_optimizations_enabled_dialog">Your device is employing heavy battery optimizations for %1$s which may lead to delayed notifications or even message loss.\n\nYou will now be asked to disable them.</string>
+    <string name="battery_optimizations_enabled_explained">Your device is employing heavy battery optimizations for %1$s which may lead to delayed notifications or even message loss.
+It is recommended to disable them.</string>
+    <string name="battery_optimizations_enabled_dialog">Your device is employing heavy battery optimizations for %1$s which may lead to delayed notifications or even message loss.
+
+You will now be asked to disable them.</string>
     <string name="disable">Disable</string>
     <string name="selection_too_large">The selected area is too large</string>
     <string name="no_accounts">(No activated accounts)</string>
@@ -545,7 +569,8 @@
     <string name="welcome_header_quicksy">Welcome to Quicksy!</string>
     <string name="welcome_text_quicksy_static" translatable="false"><![CDATA[· Quicksy syncs your contact list in regular intervals to make suggestions about possible contacts who are already on Quicksy even when the app is closed or not in use.<br>· Quicksy shares and stores images, audio recordings, videos and other media to deliver them to the intended recipients. Files will be stored for up to 30 days.<br><br>Find more information in our <a href="https://quicksy.im/privacy.htm">Privacy Policy</a>.]]></string>
     <string name="agree_and_continue">Agree and continue</string>
-    <string name="magic_create_text">A guide is set up for account creation on conversations.im.\nWhen picking conversations.im as a provider you will be able to communicate with users of other providers by giving them your full XMPP address.</string>
+    <string name="magic_create_text">A guide is set up for account creation on conversations.im.
+When picking conversations.im as a provider you will be able to communicate with users of other providers by giving them your full XMPP address.</string>
     <string name="your_full_jid_will_be">Your full XMPP address will be: %s</string>
     <string name="create_account">Create Account</string>
     <string name="use_own_provider">Use my own provider</string>
@@ -606,7 +631,8 @@
     <string name="show_error_message">Show error message</string>
     <string name="error_message">Error Message</string>
     <string name="data_saver_enabled">Data saver enabled</string>
-    <string name="data_saver_enabled_explained">Your operating system is restricting %1$s from accessing the Internet when in background. To receive notifications of new messages you should allow %1$s unrestricted access when “Data saver” is on.\n%1$s will still make an effort to save data when possible.</string>
+    <string name="data_saver_enabled_explained">Your operating system is restricting %1$s from accessing the Internet when in background. To receive notifications of new messages you should allow %1$s unrestricted access when “Data saver” is on.
+%1$s will still make an effort to save data when possible.</string>
     <string name="device_does_not_support_data_saver">Your device does not support disabling Data saver for %1$s.</string>
     <string name="error_unable_to_create_temporary_file">Could not create temporary file</string>
     <string name="this_device_has_been_verified">This device has been verified</string>
@@ -635,7 +661,8 @@
     <string name="show_inactive_devices">Show inactive</string>
     <string name="hide_inactive_devices">Hide inactive</string>
     <string name="distrust_omemo_key">Distrust device</string>
-    <string name="distrust_omemo_key_text">Are you sure you want to remove the verification of this device?\nThis device and messages from it will be marked as “Untrusted”.</string>
+    <string name="distrust_omemo_key_text">Are you sure you want to remove the verification of this device?
+This device and messages from it will be marked as “Untrusted”.</string>
     <plurals name="seconds">
         <item quantity="one">%d second</item>
         <item quantity="other">%d seconds</item>
@@ -708,7 +735,8 @@
     <string name="error_trustkey_device_list">Could not fetch device list</string>
     <string name="error_trustkey_bundle">Could not fetch encryption keys</string>
     <string name="error_trustkey_hint_mutual">Hint: In some cases this can be fixed by adding each other your contact lists.</string>
-    <string name="disable_encryption_message">Are you sure you want to disable OMEMO encryption for this chat?\nThis will allow your server administrator to read your messages, but it might be the only way to communicate with people using outdated clients.</string>
+    <string name="disable_encryption_message">Are you sure you want to disable OMEMO encryption for this chat?
+This will allow your server administrator to read your messages, but it might be the only way to communicate with people using outdated clients.</string>
     <string name="disable_now">Disable now</string>
     <string name="draft">Draft:</string>
     <string name="pref_omemo_setting">OMEMO Encryption</string>
@@ -1224,8 +1252,8 @@
     <string name="settings_group_connection_data">Connection and data</string>
 
     <string name="settings_home_description">Personalize Ekxn and adjust how your conversations work.</string>
-    <string name="settings_group_about">Sobre</string>
-    <string name="settings_about_summary">Versão, créditos e licenças do aplicativo.</string>
+    <string name="settings_group_about">About</string>
+    <string name="settings_about_summary">App version, credits and licenses.</string>
     <string name="settings_section_fallback">Settings</string>
     <string name="settings_section_attachments">Attachments</string>
     <string name="settings_section_availability">Availability</string>
