@@ -531,6 +531,7 @@ Branch: `security/encrypted-local-database`
 - `src/main/res/layout/activity_publish_profile_picture.xml`
 - `src/main/res/layout/activity_contact_details.xml`
 - `src/main/res/values/themes.xml`
+- `src/main/java/eu/siacs/conversations/ui/fragment/settings/MainSettingsFragment.java`
 - `src/conversations/res/values/colors-themed.xml`
 - `src/quicksy/res/values/colors-themed.xml`
 
@@ -538,7 +539,7 @@ Branch: `security/encrypted-local-database`
 - O formulário de conta foi refinado com margens e painel mais consistentes, preservando campos, validações, avisos, opções de registro e controles de servidor.
 - A publicação de avatar foi reorganizada em um painel central, mantendo prévia, geração aleatória, visibilidade para contatos, aviso de estado, cancelar, publicar e exclusão pelo menu.
 - O perfil do contato recebeu cartões com superfícies e contornos consistentes; o endereço XMPP agora pode ocupar a largura disponível em telas estreitas. Mídias, chaves, presença, tags e ações continuam nos mesmos componentes.
-- O destaque de pressionamento foi suavizado nos temas claro e escuro, com cores de ripple discretas também disponíveis na variante Quicksy.
+- O destaque de pressionamento foi suavizado nos temas claro e escuro, com cores de ripple discretas também disponíveis na variante Quicksy. As linhas da página principal de Configurações agora usam o seletor de toque resolvido pelo tema, em vez do seletor genérico do Android que causava o realce forte.
 - Os IDs de views existentes nos cinco layouts foram comparados com a versão anterior; nenhuma remoção de ID foi identificada.
 - Nenhuma classe de lógica, protocolo, autenticação, armazenamento de chaves ou criptografia foi alterada.
 
