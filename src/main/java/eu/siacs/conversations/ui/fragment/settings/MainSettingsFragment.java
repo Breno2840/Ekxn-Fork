@@ -189,7 +189,13 @@ public class MainSettingsFragment extends Fragment {
         return row;
     }
 
-    private String itemTitle(SettingItem item) {\n        return item.about\n                ? getString(R.string.title_activity_about_x, BuildConfig.APP_NAME)\n                : getString(item.title);\n    }\n\n    private void open(SettingItem item) {
+    private String itemTitle(SettingItem item) {
+        return item.about
+                ? getString(R.string.title_activity_about_x, BuildConfig.APP_NAME)
+                : getString(item.title);
+    }
+
+    private void open(SettingItem item) {
         if (item.manageAccounts) {
             AccountUtils.launchManageAccounts(requireActivity());
             return;
