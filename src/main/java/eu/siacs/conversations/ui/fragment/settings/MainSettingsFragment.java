@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.util.TypedValue;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -13,7 +14,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.card.MaterialCardView;
@@ -154,7 +154,11 @@ public class MainSettingsFragment extends Fragment {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(dp(16), dp(13), dp(14), dp(13));
         row.setMinimumHeight(dp(76));
-        row.setBackground(ContextCompat.getDrawable(context, android.R.drawable.list_selector_background));
+        final TypedValue selectableBackground = new TypedValue();
+        if (context.getTheme().resolveAttribute(
+                android.R.attr.selectableItemBackground, selectableBackground, true)) {
+            row.setBackgroundResource(selectableBackground.resourceId);
+        }
         row.setClickable(true);
         row.setFocusable(true);
         row.setContentDescription(itemTitle(item));
