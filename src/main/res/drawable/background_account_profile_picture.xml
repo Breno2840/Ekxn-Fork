@@ -10,6 +10,6 @@
         android:right="2dp"
         android:top="2dp" />
 
-    <solid android:color="?colorOutline" />
+    <solid android:color="?colorOutlineVariant" />
 
 </shape>

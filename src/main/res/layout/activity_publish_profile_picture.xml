@@ -6,112 +6,132 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="?attr/colorSurface"
         android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/app_bar_layout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:background="?attr/colorSurface"
+            android:stateListAnimator="@null"
+            app:elevation="0dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="?attr/actionBarSize" />
-
         </com.google.android.material.appbar.AppBarLayout>
-
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_above="@+id/button_bar"
-            android:layout_below="@id/app_bar_layout">
+            android:layout_below="@id/app_bar_layout"
+            android:clipToPadding="false"
+            android:fillViewport="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/activity_horizontal_margin"
-                android:layout_marginTop="@dimen/activity_vertical_margin"
-                android:layout_marginRight="@dimen/activity_horizontal_margin"
-                android:layout_marginBottom="@dimen/activity_vertical_margin"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginVertical="16dp"
                 android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingBottom="24dp">
 
-                <FrameLayout
-                    android:id="@+id/account_image_wrapper"
-                    android:layout_width="wrap_content"
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/publish_avatar_top_margin"
-                    android:layout_marginBottom="8dp"
-                    android:foreground="@drawable/foreground_round_cutout_overlay"
-                    android:background="@drawable/background_account_profile_picture">
+                    app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
+                    app:cardCornerRadius="28dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:strokeWidth="1dp">
 
-                    <ImageView
-                        android:id="@+id/account_image"
-                        android:layout_width="@dimen/publish_avatar_size"
-                        android:layout_height="@dimen/publish_avatar_size"
-                        android:contentDescription="@string/your_avatar_tap_to_select_new_avatar" />
-                </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="20dp"
+                        android:paddingTop="28dp"
+                        android:paddingBottom="24dp">
 
-                <Button
-                    android:id="@+id/generate_avatar_button"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="16dp"
-                    android:text="Gerar Avatar Aleatório" />
+                        <FrameLayout
+                            android:id="@+id/account_image_wrapper"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/background_account_profile_picture"
+                            android:foreground="@drawable/foreground_round_cutout_overlay">
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/contact_only"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="12dp"
-                    android:text="@string/show_to_contacts_only" />
+                            <ImageView
+                                android:id="@+id/account_image"
+                                android:layout_width="@dimen/publish_avatar_size"
+                                android:layout_height="@dimen/publish_avatar_size"
+                                android:contentDescription="@string/your_avatar_tap_to_select_new_avatar"
+                                android:scaleType="centerCrop" />
+                        </FrameLayout>
 
-                <TextView
-                    android:id="@+id/hint_or_warning"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="12dp"
-                    android:textAppearance="?textAppearanceBodyMedium"
-                    android:textColor="?colorError"
-                    tools:text="@string/error_saving_avatar" />
+                        <Button
+                            android:id="@+id/generate_avatar_button"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:layout_marginBottom="12dp"
+                            android:text="Gerar Avatar Aleatório" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/contact_only"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:checked="true"
+                            android:text="@string/show_to_contacts_only" />
+
+                        <TextView
+                            android:id="@+id/hint_or_warning"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center"
+                            android:textAppearance="?textAppearanceBodyMedium"
+                            android:textColor="?attr/colorError"
+                            tools:text="@string/error_saving_avatar" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
-
-
         </ScrollView>
 
-        <RelativeLayout
+        <LinearLayout
             android:id="@+id/button_bar"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
+            android:background="?attr/colorSurface"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="8dp">
+            android:paddingVertical="10dp">
 
             <Button
                 android:id="@+id/cancel_button"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerInParent="true"
                 android:text="@string/cancel" />
 
             <Button
                 android:id="@+id/publish_button"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerInParent="true"
+                android:layout_marginStart="8dp"
                 android:enabled="false"
                 android:text="@string/publish" />
-        </RelativeLayout>
-
-
+        </LinearLayout>
     </RelativeLayout>
 </layout>

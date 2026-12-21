@@ -11,7 +11,7 @@
             android:id="@+id/top_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:minHeight="72sp"
+            android:minHeight="80dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -47,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="4dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:contentDescription="@string/more_reactions"
             app:icon="@drawable/ic_more_horiz_24dp"
             app:layout_constraintEnd_toStartOf="@+id/keyboard"

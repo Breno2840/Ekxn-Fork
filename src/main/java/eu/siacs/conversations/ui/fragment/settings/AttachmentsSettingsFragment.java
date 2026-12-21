@@ -23,7 +23,7 @@ public class AttachmentsSettingsFragment extends XmppPreferenceFragment {
                     if (value <= 0) {
                         return getString(R.string.never);
                     } else {
-                        return UIHelper.filesizeToString(value);
+                        return getString(R.string.file_size_up_to, UIHelper.filesizeToString(value));
                     }
                 });
     }

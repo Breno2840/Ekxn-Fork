@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/settings_section_notifications">
     <!-- This preference links to the OS notification settings and only shows up on API >= 26 (Android 8) -->
     <PreferenceScreen
         android:icon="@drawable/ic_chat_24dp"
@@ -19,22 +20,26 @@
     <!-- The following settings show up on API < 26 ( Android 7.1 and below) -->
     <Preference
         android:defaultValue="@string/notification_ringtone"
+        android:icon="@drawable/ic_notifications_24dp"
         android:key="notification_ringtone"
         android:ringtoneType="notification"
         android:summary="@string/pref_notification_sound_summary"
         android:title="@string/pref_notification_sound" />
     <SwitchPreferenceCompat
         android:defaultValue="@bool/headsup_notifications"
+        android:icon="@drawable/ic_notifications_none_24dp"
         android:key="notification_headsup"
         android:summary="@string/pref_headsup_notifications_summary"
         android:title="@string/pref_headsup_notifications" />
     <SwitchPreferenceCompat
         android:defaultValue="@bool/vibrate_on_notification"
+        android:icon="@drawable/ic_vibration_24dp"
         android:key="vibrate_on_notification"
         android:summary="@string/pref_vibrate_summary"
         android:title="@string/pref_vibrate" />
     <SwitchPreferenceCompat
         android:defaultValue="@bool/led"
+        android:icon="@drawable/ic_lightbulb_24dp"
         android:key="led"
         android:summary="@string/pref_led_summary"
         android:title="@string/pref_led" />

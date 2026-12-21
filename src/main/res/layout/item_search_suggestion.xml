@@ -8,9 +8,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?selectableItemBackground"
-        android:minHeight="48dp"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="4dp">
+        android:minHeight="56dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp">
 
         <ImageView
             android:id="@+id/icon"
@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="16sp"
+            android:layout_marginStart="20dp"
             android:layout_toEndOf="@+id/icon"
             android:orientation="vertical">
 

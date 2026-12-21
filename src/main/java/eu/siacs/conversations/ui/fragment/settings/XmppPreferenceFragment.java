@@ -1,6 +1,14 @@
 package eu.siacs.conversations.ui.fragment.settings;
 
 import android.content.Context;
+import android.os.Bundle;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.content.SharedPreferences;
 import android.util.Log;
 
@@ -8,6 +16,9 @@ import androidx.annotation.ArrayRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.ListPreference;
+
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.card.MaterialCardView;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
@@ -23,6 +34,54 @@ import eu.siacs.conversations.ui.XmppActivity;
 import eu.siacs.conversations.utils.TimeFrameUtils;
 
 public abstract class XmppPreferenceFragment extends PreferenceFragmentCompat {
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
+        final View preferences = super.onCreateView(inflater, container, savedInstanceState);
+        final Context context = requireContext();
+        final CharSequence screenTitle = getPreferenceScreen() == null ? null : getPreferenceScreen().getTitle();
+        final String heading = screenTitle == null || screenTitle.length() == 0
+                ? getString(R.string.settings_section_fallback) : screenTitle.toString();
+        requireActivity().setTitle(heading);
+
+        final LinearLayout page = new LinearLayout(context);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorSurface, 0xfffafafa));
+
+        final TextView header = new TextView(context);
+        header.setText(heading);
+        header.setTextSize(24);
+        header.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        header.setTextColor(MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorOnSurface, 0xff202124));
+        header.setIncludeFontPadding(false);
+        header.setPadding(dp(context, 22), dp(context, 22), dp(context, 22), dp(context, 16));
+        page.addView(header, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        final MaterialCardView panel = new MaterialCardView(context);
+        panel.setRadius(dp(context, 18));
+        panel.setCardElevation(0);
+        panel.setCardBackgroundColor(MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorSurfaceContainerLow, 0xfff4f5f2));
+        panel.setStrokeWidth(dp(context, 1));
+        panel.setStrokeColor(MaterialColors.getColor(context,
+                com.google.android.material.R.attr.colorOutlineVariant, 0xffdddddd));
+        preferences.setBackgroundColor(Color.TRANSPARENT);
+        panel.addView(preferences, new MaterialCardView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        final LinearLayout.LayoutParams panelParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
+        panelParams.setMargins(dp(context, 16), 0, dp(context, 16), dp(context, 16));
+        page.addView(panel, panelParams);
+        return page;
+    }
+
+    private static int dp(Context context, int value) {
+        return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
 
     private final SharedPreferences.OnSharedPreferenceChangeListener
             sharedPreferenceChangeListener =

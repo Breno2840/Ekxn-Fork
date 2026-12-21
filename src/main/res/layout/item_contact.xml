@@ -6,16 +6,20 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="80dp"
         android:background="@drawable/background_selectable_list_item"
-        android:padding="@dimen/list_padding">
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/contact_photo"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:layout_alignParentStart="true"
-            android:scaleType="fitXY"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersLight" />
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -38,7 +42,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textAppearance="?textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="?textAppearanceBodySmall"
                 tools:text="juliet@capulet.example" />
 
             <androidx.constraintlayout.widget.ConstraintLayout

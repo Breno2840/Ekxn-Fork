@@ -6,13 +6,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="?selectableItemBackgroundBorderless"
-        android:padding="2dp">
+        android:padding="3dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/avatar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="fitXY"
+            android:scaleType="centerCrop"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersLight" />
     </eu.siacs.conversations.ui.widget.SquareFrameLayout>
 </layout>

@@ -243,6 +243,12 @@ public class PgpDecryptionService {
                             }
                             final String url = message.getFileParams().url;
                             message.setEncryption(Message.ENCRYPTION_DECRYPTED);
+                            try {
+                                mXmppConnectionService.getFileBackend()
+                                        .protectStoredFile(message, outputFile);
+                            } catch (final java.security.GeneralSecurityException e) {
+                                throw new IOException("Unable to protect decrypted PGP attachment", e);
+                            }
                             mXmppConnectionService.getFileBackend().updateFileParams(message, url);
                             mXmppConnectionService.updateMessage(message);
                             if (!inputFile.delete()) {
@@ -252,9 +258,12 @@ public class PgpDecryptionService {
                                                 + inputFile.getAbsolutePath());
                             }
                             skipNotificationPush = true;
+                            final File protectedPreview =
+                                    mXmppConnectionService.getFileBackend().getFile(message);
                             mXmppConnectionService
                                     .getFileBackend()
-                                    .updateMediaScanner(outputFile, () -> notifyIfPending(message));
+                                    .updateMediaScanner(
+                                            protectedPreview, () -> notifyIfPending(message));
                             break;
                         case OpenPgpApi.RESULT_CODE_USER_INTERACTION_REQUIRED:
                             synchronized (PgpDecryptionService.this) {

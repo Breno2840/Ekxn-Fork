@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <PreferenceCategory android:title="@string/appearance">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/settings_section_interface">
+    <PreferenceCategory
+        android:icon="@drawable/ic_palette_24dp"
+        android:title="@string/appearance">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/dynamic_colors"
             android:icon="@drawable/ic_palette_24dp"
@@ -30,7 +33,9 @@
 
 
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_category_operating_system">
+    <PreferenceCategory
+        android:icon="@drawable/ic_smartphone_24dp"
+        android:title="@string/pref_category_operating_system">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/allow_screenshots"
             android:icon="@drawable/ic_screenshot_24dp"
@@ -38,7 +43,9 @@
             android:summary="@string/pref_allow_screenshots_summary"
             android:title="@string/pref_allow_screenshots" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_input_options">
+    <PreferenceCategory
+        android:icon="@drawable/ic_touch_app_24dp"
+        android:title="@string/pref_input_options">
         <ListPreference
             android:defaultValue="@string/quick_action"
             android:dialogTitle="@string/choose_quick_action"
@@ -58,7 +65,9 @@
             android:summary="@string/pref_start_search_summary"
             android:title="@string/pref_start_search" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_keyboard_options">
+    <PreferenceCategory
+        android:icon="@drawable/ic_keyboard_24dp"
+        android:title="@string/pref_keyboard_options">
         <SwitchPreferenceCompat
             android:defaultValue="@bool/display_enter_key"
             android:icon="@drawable/ic_keyboard_return_24dp"

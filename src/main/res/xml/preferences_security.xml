@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-    <PreferenceCategory android:title="@string/pref_category_e2ee">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/settings_section_security">
+    <PreferenceCategory
+        android:icon="@drawable/ic_lock_24dp"
+        android:title="@string/pref_category_e2ee">
         <ListPreference
             android:defaultValue="@string/omemo_setting_default"
             android:entries="@array/omemo_setting_entries"
@@ -18,6 +21,7 @@
 
     </PreferenceCategory>
     <PreferenceCategory
+        android:icon="@drawable/ic_private_connectivity_24dp"
         android:key="server_connection"
         android:title="@string/pref_category_server_connection">
         <SwitchPreferenceCompat
@@ -27,6 +31,7 @@
             android:summary="@string/pref_title_trust_system_ca_store_summary"
             android:title="@string/pref_title_trust_system_ca_store" />
         <Preference
+            android:icon="@drawable/ic_delete_24dp"
             android:key="remove_trusted_certificates"
             android:summary="@string/pref_remove_trusted_certificates_summary"
             android:title="@string/pref_remove_trusted_certificates_title" />
@@ -45,7 +50,9 @@
             android:summary="@string/detect_mim_summary"
             android:title="@string/detect_mim" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_category_on_this_device">
+    <PreferenceCategory
+        android:icon="@drawable/ic_smartphone_24dp"
+        android:title="@string/pref_category_on_this_device">
         <ListPreference
             android:defaultValue="@integer/automatic_message_deletion"
             android:icon="@drawable/ic_auto_delete_24dp"

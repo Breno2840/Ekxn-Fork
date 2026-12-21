@@ -120,7 +120,15 @@ public class PgpEngine {
                                     // ignored
                                 }
                                 FileBackend.close(os);
-                                settableFuture.set(null);
+                                FileBackend.close(is);
+                                try {
+                                    this.mXmppConnectionService.getFileBackend()
+                                            .protectPgpWorkingCopy(message, outputFile);
+                                    settableFuture.set(null);
+                                } catch (final IOException
+                                        | java.security.GeneralSecurityException e) {
+                                    settableFuture.setException(e);
+                                }
                                 break;
                             case OpenPgpApi.RESULT_CODE_USER_INTERACTION_REQUIRED:
                                 settableFuture.setException(

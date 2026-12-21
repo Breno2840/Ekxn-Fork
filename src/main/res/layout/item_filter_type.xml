@@ -3,7 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools">
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:background="?selectableItemBackground">
         <ImageView
             android:importantForAccessibility="no"
             android:id="@+id/icon"
@@ -14,7 +18,7 @@
         <TextView
             android:id="@+id/name"
             android:textAppearance="?textAppearanceBodyLarge"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="20dp"
             android:layout_toEndOf="@+id/icon"
             android:layout_toStartOf="@+id/checkbox"
             android:layout_centerVertical="true"
