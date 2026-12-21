@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"\n    android:title="@string/settings_section_unified_push">
     <ListPreference
         android:defaultValue="@string/default_push_account"
         android:icon="@drawable/ic_person_24dp"
