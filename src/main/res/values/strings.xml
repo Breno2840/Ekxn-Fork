@@ -1226,4 +1226,16 @@
     <string name="settings_home_description">Personalize Ekxn and adjust how your conversations work.</string>
     <string name="settings_group_about">Sobre</string>
     <string name="settings_about_summary">Versão, créditos e licenças do aplicativo.</string>
+    <string name="settings_section_fallback">Settings</string>
+    <string name="settings_section_attachments">Attachments</string>
+    <string name="settings_section_availability">Availability</string>
+    <string name="settings_section_backup">Backup and restore</string>
+    <string name="settings_section_connection">Connection</string>
+    <string name="settings_section_interface">Appearance and interaction</string>
+    <string name="settings_section_bubbles">Chat bubbles</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_section_privacy">Privacy</string>
+    <string name="settings_section_security">Security</string>
+    <string name="settings_section_unified_push">UnifiedPush</string>
+    <string name="settings_section_updates">Updates</string>
 </resources>
