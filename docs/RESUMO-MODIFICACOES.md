@@ -490,3 +490,21 @@ Branch: `security/encrypted-local-database`
 - A navegação para telas secundárias continua usando os fragments existentes e a pilha de retorno da atividade.
 - Nenhuma chave, valor de preferência, lógica de conta, conexão ou criptografia foi alterada.
 - Build e conferência visual em temas claro/escuro e telas estreitas: **pendentes**.
+
+
+## Cabeçalhos padronizados nas telas secundárias de Configurações
+
+**Arquivos:**
+- `src/main/java/eu/siacs/conversations/ui/fragment/settings/XmppPreferenceFragment.java`
+- `src/main/java/eu/siacs/conversations/ui/activity/SettingsActivity.java`
+- `src/main/res/xml/preferences_{attachments,availability,backup,connection,interface,interface_bubbles,notifications,privacy,security,up,updates}.xml`
+- `src/main/res/values/strings.xml`
+- `src/main/res/values-pt-rBR/strings.xml`
+
+- Criado um cabeçalho compartilhado para as telas secundárias baseadas em `XmppPreferenceFragment`, usando o título definido pela própria tela.
+- O título da toolbar foi ocultado para evitar repetição: o cabeçalho do conteúdo identifica a seção e a seta superior permanece como controle de retorno.
+- Incluídos títulos localizados para as seções em inglês e português do Brasil.
+- Encurtadas as descrições das categorias na página inicial para facilitar a leitura em telas estreitas.
+- Mantidos os fragments, controles, chaves, valores e listeners existentes. A camada de apresentação não altera o comportamento das preferências.
+- Nenhuma lógica de criptografia, autenticação, conexão ou armazenamento foi modificada.
+- Build e validação visual das telas secundárias: **pendentes**.
