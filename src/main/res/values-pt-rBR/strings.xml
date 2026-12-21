@@ -1216,4 +1216,9 @@
     <string name="updates_background_download_summary">Baixar atualizações sem interromper o uso do aplicativo.</string>
     <string name="updates_check_now">Verificar agora</string>
     <string name="updates_not_available_yet">Disponível em uma atualização futura.</string>
+    <string name="settings_group_account">Conta</string>
+    <string name="settings_group_experience">Aparência e interação</string>
+    <string name="settings_group_privacy_security">Privacidade e proteção</string>
+    <string name="settings_group_notifications_media">Notificações e mídias</string>
+    <string name="settings_group_connection_data">Conexão e dados</string>
 </resources>
