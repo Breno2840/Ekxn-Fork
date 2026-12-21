@@ -43,7 +43,7 @@ public class MainSettingsFragment extends Fragment {
         final var context = requireContext();
         colorOnSurface = MaterialColors.getColor(requireViewContext(), com.google.android.material.R.attr.colorOnSurface, 0xff202124);
         colorOnSurfaceVariant = MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0xff666666);
-        colorPrimary = MaterialColors.getColor(context, com.google.android.material.R.attr.colorPrimary, 0xff52796f);
+        colorPrimary = MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, 0xff52796f);
         colorSurface = MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurfaceContainerLow, 0xfff4f5f2);
         colorOutline = MaterialColors.getColor(context, com.google.android.material.R.attr.colorOutlineVariant, 0xffdddddd);
 
