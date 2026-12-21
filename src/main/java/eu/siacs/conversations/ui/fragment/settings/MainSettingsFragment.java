@@ -92,7 +92,7 @@ public class MainSettingsFragment extends Fragment {
             connection.summary = R.string.pref_connection_summary;
         }
         final SettingItem backup = new SettingItem(R.drawable.ic_archive_24dp,
-                R.string.backup_and_restore, R.string.pref_backup_summary,
+                R.string.backup_and_restore, R.string.settings_summary_backup,
                 new BackupSettingsFragment());
         if (getString(R.string.default_push_server).length() > 0) {
             addCategory(content, R.string.settings_group_connection_data, connection, backup,
