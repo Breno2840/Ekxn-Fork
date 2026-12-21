@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Subtle pressed-state feedback for Ekxn surfaces. -->
+    <color name="ekxn_ripple_light">#1F456B55</color>
+    <color name="ekxn_ripple_dark">#24B0D4B8</color>
+
     <!-- Ekxn identity: quiet botanical green with warm neutral surfaces. -->
     <color name="md_theme_light_primary">#456B55</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
