@@ -1237,4 +1237,10 @@
     <string name="settings_section_security">Segurança</string>
     <string name="settings_section_unified_push">UnifiedPush</string>
     <string name="settings_section_updates">Atualizações</string>
+    <string name="settings_summary_interface">Tema, cores e comportamento da interface.</string>
+    <string name="settings_summary_security">Criptografia, certificados e proteção da conexão.</string>
+    <string name="settings_summary_privacy">Presença, confirmações e controle de interações.</string>
+    <string name="settings_summary_notifications">Alertas, sons e preferências de mídia.</string>
+    <string name="settings_summary_attachments">Limites de download e opções de envio de arquivos.</string>
+    <string name="settings_summary_backup">Crie cópias de segurança e gerencie backups automáticos.</string>
 </resources>
