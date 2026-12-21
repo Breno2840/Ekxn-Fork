@@ -72,7 +72,6 @@
                             android:layout_marginTop="16sp"
                             android:gravity="center_horizontal"
                             android:minWidth="0dp"
-                            android:layout_width="match_parent"
                             android:layout_marginHorizontal="8dp"
                             android:text="@string/account_settings_example_jabber_id"
                             android:textAppearance="?textAppearanceTitleLarge" />
