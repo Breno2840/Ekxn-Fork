@@ -511,4 +511,5 @@ Branch: `security/encrypted-local-database`
 
 - As telas secundárias agora compartilham um painel Material 3 com cantos arredondados e contorno discreto, mantendo os controles de preferências originais dentro dele.
 - O painel e os cabeçalhos usam cores de superfície e contorno do tema ativo, para acompanhar os modos claro e escuro.
+- A tela de Atualizações também foi migrada para a classe-base compartilhada, mantendo sua estrutura e seus controles desativados.
 
